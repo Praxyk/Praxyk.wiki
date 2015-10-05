@@ -8,9 +8,9 @@ This page describes how to configure the various environments necessary to run t
 
 
 ##### Environments
-This project has many different environments, and some of them need special configurations. The separate environments are 
- * API Server
- * Master Server
- * POD Linux Containers
- * TLP Linux Containers
- * DB hosting servers
+This project has many different environments, and some of them need special configurations. The separate environments are listed below, and they all have their own pages listing specific configurations.
+ * [API Server](https://github.com/jhallard/Praxyk/wiki/Build-Environments/APIConfig)
+ * [Master Server](https://github.com/jhallard/Praxyk/wiki/Build-Environments/MasterConfig)
+ * [POD Linux Containers](https://github.com/jhallard/Praxyk/wiki/Build-Environments/PODConfig)
+ * [TLP Linux Containers](https://github.com/jhallard/Praxyk/wiki/Build-Environments/TLPConfig)
+ * [DB hosting servers](https://github.com/jhallard/Praxyk/wiki/Build-Environments/DBConfig)
