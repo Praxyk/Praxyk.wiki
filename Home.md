@@ -8,6 +8,7 @@ This is the official wiki for the Praxyk project. It will contain important info
  * [Architecture](https://github.com/jhallard/Praxyk/wiki/Architecture)
  * [POD](https://github.com/jhallard/Praxyk/wiki/POD)
  * [TLP](https://github.com/jhallard/Praxyk/wiki/TLP)
+ * [API](https://github.com/jhallard/Praxyk/wiki/API)
 
 #### Overview
 
