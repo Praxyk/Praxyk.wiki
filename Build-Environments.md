@@ -3,8 +3,8 @@
 This page describes how to configure the various environments necessary to run the separate parts of this project.
 
 ##### General
-** Distro ** - Ubuntu 14.04 x64 LTS
-** Python ** - Python 2.7
+ * **Distro** - Ubuntu 14.04 x64 LTS
+ * **Python** - Python 2.7
 
 
 ##### Environments
