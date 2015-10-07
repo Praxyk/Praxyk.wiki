@@ -31,11 +31,14 @@ Add a new user to the system. Username must be unique. Only users with root priv
 
 **Parameters**
 
- * **name**  | _string_ | The username of the new user
- * **email** | _string_ | The email associated with the new user.
- * **passw** | _string_ | The password for the new user.
- * **auth** | _int_ | The auth level for the new user.
- * **token** | _string_ | 512-bit auth token for root user.
+ Name       | Type       | Description                         | Optional
+----------- | ---------- | ----------------------------------- | ------------------
+   name     | _string_   | The username of the new user        | No
+   token    | _string_   | Users temporary access token.       | No
+   email    | _string_   | The email associated with the user  | No
+   pwd      | _string_   | Password for the new user           | No
+   auth     | _int_      | The auth level for the new user.    | No
+   token    | _string_   | 512-bit auth token for root user.   | No
  
 **RESPONSE**
 ```json
@@ -52,9 +55,11 @@ To update an existing user, perform the action below. This action must be authen
 
 **Parameters**
 
- *  **token** | _string_ | 512-bit auth token for the user or root.
- * **email** | _string_ | The email associated with the new user (optional).
- * **passw** | _string_ | The password for the new user (optional).
+ Name       | Type       | Description                         | Optional
+----------- | ---------- | ----------------------------------- | ------------------
+   token    | _string_   | Users temporary access token.       | No
+   email    | _string_   | The email associated with the user  | Yes
+   pwd      | _string_   | Updated password for the user       | Yes
  
 **RESPONSE**
 ```json
@@ -73,8 +78,10 @@ This returns the users info given a name and a auth token for that user or root.
 
 **Parameters**
 
- * **token** | _string_ | 512-bit auth token for given user or root.
- 
+ Name       | Type       | Description                      | Optional
+----------- | ---------- | -------------------------------- | ------------------
+   token    | _string_   | Users temporary access token.    | No
+
 **RESPONSE**
 ```json
 {
@@ -102,8 +109,11 @@ This is used to get a temp access token that authorizes and validates the given 
 
 **Parameters**
 
- * **username** | _string_ | the name of the user being validated.
- * **password** | _string_ | The user's password.
+ Name       | Type       | Description                              | Optional
+----------- | ---------- | ---------------------------------------- | ------------------
+ username   | _string_   | the name of the user being validated.    | No
+ password   | _string_   | The user's password.                     | No
+
  
 **RESPONSE**
 ```json
@@ -133,8 +143,11 @@ Get a list of all available instances. Instances are returned as a list of dicti
 
 **Parameters**
 
- * **token** | _string_ | Users temporary access token.
- 
+ Name       | Type       | Description                      | Optional
+----------- | ---------- | -------------------------------- | ------------------
+   token    | _string_   | Users temporary access token.    | No
+
+    
 **RESPONSE**
 ```json
 {
