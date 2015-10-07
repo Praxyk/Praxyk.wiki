@@ -5,7 +5,7 @@ Prediction on Demand is a service that has actively running ML models encapsulat
 **Build Script as of 10/4/2015**
 This will install the necessary tesseract-ocr ML library and other dependencies on an Ubuntu 14.04 VM.
 ```sh
-sudo apt-get install cmake swig python-dev tesseract-ocr-dev libleptonica-dev
+sudo apt-get install cmake swig python-dev tesseract-ocr-dev libleptonica-dev libfann-dev
 git clone https://github.com/tesseract-ocr/tessdata
 sudo cp -r tessdata/* /usr/share/tesseract-ocr/tessdata
 ```
