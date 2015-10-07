@@ -1,10 +1,11 @@
-#### API Documentation
+DevOps API Documentation
+===============
 
-This document defines the API for the Praxyk devops server, which controls the compute resource distribution for our development group. The API is no
+This document defines the API for the Praxyk devops server, which controls the compute resource distribution for our development group. 
 
 **Host** - `devops.praxyk.com`
 
-#### High Level Routes
+**High Level Routes**
 
 This is a list of all the highest level routes for the API.
 
@@ -14,12 +15,16 @@ This is a list of all the highest level routes for the API.
  * `/sshkeys/` - User SSH-key management.
  * `/tokens/` - Used to grab session-access tokens for a user.
 
+___
+___
 
 
-#### Users Route
+### Users Route
 The users route (`/users/`) is used for all things related to individual users. This includes verifying a user (GET) to get a token, adding a new user (POST), and updating a user's info (PUT).
 
-##### Add a New User
+___
+
+#### Add a New User
 Add a new user to the system. Username must be unique. Only users with root priviledges can add users to the system.
 
 `POST /users/`
@@ -39,8 +44,8 @@ Add a new user to the system. Username must be unique. Only users with root priv
   "token": "$new_access_token"
  }
  ```
-
-##### Update an Existing User
+___
+#### Update an Existing User
 To update an existing user, perform the action below. This action must be authenticated by a token either from the given user or from the root user.
 
 `PATCH /users/{user}`
@@ -59,8 +64,9 @@ To update an existing user, perform the action below. This action must be authen
  "email": "$user_email"
  }
  ```
+___
 
-##### Get a User's Info
+#### Get a User's Info
 This returns the users info given a name and a auth token for that user or root.
 
 `GET /users/{user}`
@@ -75,17 +81,26 @@ This returns the users info given a name and a auth token for that user or root.
   "code" : 200,
   "name" : "$username",
   "email": "$user_email",
-  "instances" : [inst_id1, inst_id2, inst_idN],
+  "instances" : ["$inst_id", "$inst_id_2", "$inst_id_n"],
  }
  ```
+ 
+ ___
+ ___
+ 
+ 
 
-#### Tokens
+### Tokens
 Tokens are used to perform requests, but they are temporary and thus the user must be revalidated every once in a while.
 
-##### Validate a User, get an Access Token
+___
+
+#### Validate a User, get an Access Token
 This is used to get a temp access token that authorizes and validates the given user.
 
 `POST /tokens/`
+
+**Parameters**
 
  * **username** | _string_ | the name of the user being validated.
  * **password** | _string_ | The user's password.
@@ -97,8 +112,46 @@ This is used to get a temp access token that authorizes and validates the given 
   "name" : "$username",
   "token": {
       "val" : "$token_str",
-      "expires_at" : {datetime}
+      "expires_at" : {"$datetime"}
     }
  }
  ```
 
+____
+____
+
+### Compute
+
+This domain allows authenticated users (with an active access-token) to create and manage VM resources.
+
+___
+
+#### List Available Instances
+Get a list of all available instances. Instances are returned as a list of dictionaries.
+
+`GET /compute/`
+
+**Parameters**
+
+ * **token** | _string_ | Users temporary access token.
+ 
+**RESPONSE**
+```json
+{
+  "code" : 200,
+  "instances" : [
+    { 
+        "name" : "$inst_name_1",
+        "id"   : "$inst_id_1",
+        "ip"   : "$inst_ip_1",
+        "creator" : "$creator_name_1",
+        "status" : "$inst_status_1",
+        "class"  : "$inst_class_1",
+        "disk"   : "$inst_disk_1",
+        "image"  : "$inst_image_id_1"
+      },
+      {"..." : "..."},
+      {"..." : "..."},
+    ]
+ }
+ ```
