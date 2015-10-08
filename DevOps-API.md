@@ -5,15 +5,31 @@ This document defines the API for the Praxyk devops server, which controls the c
 
 **Host** - `devops.praxyk.com`
 
-**High Level Routes**
+**API Overview**
 
-This is a list of all the highest level routes for the API.
+This is a list of all possible API calls, the details of the parameters for each call is given in the next section.
 
  * `/users/` - User creation, deletion, management.
+   * `GET /users/{user}`
+   * `POST /users/`
+   * `PATCH /users/{user}`
  * `/compute/` - VM creation, deletion, management.
+   * `GET /compute/`
+   * `GET /compute/{instance_id}
+   * `POST /compute/`
+   * `DELETE /compute{instance_id}`
  * `/snapshots/` - VM-snapshot creation, deletion, management.
+   * `GET /compute/`
+   * `GET /compute/{instance_id}
+   * `POST /compute/`
+   * `DELETE /compute{instance_id}`
+ * `/tokens/`
+   * `POST /tokens/`
  * `/sshkeys/` - User SSH-key management.
- * `/tokens/` - Used to grab session-access tokens for a user.
+   * `GET /sshkeys/` 
+   * `POST /sshkeys/` 
+   * `DELETE /sshkeys/{$key_name}` 
+
 
 ___
 ___
@@ -34,7 +50,6 @@ Add a new user to the system. Username must be unique. Only users with root priv
  Name       | Type       | Description                         | Optional
 ----------- | ---------- | ----------------------------------- | ------------------
    name     | _string_   | The username of the new user        | No
-   token    | _string_   | Users temporary access token.       | No
    email    | _string_   | The email associated with the user  | No
    pwd      | _string_   | Password for the new user           | No
    auth     | _int_      | The auth level for the new user.    | No
@@ -44,7 +59,8 @@ Add a new user to the system. Username must be unique. Only users with root priv
 ```json
 {
   "code" : 200,
-  "token": "$new_access_token"
+  "name" : "$new_username",
+  "email": "$new_email"
  }
  ```
 ___
@@ -163,6 +179,7 @@ Get a list of all available instances. Instances are returned as a list of dicti
         "class"  : "$inst_class_1",
         "disk"   : "$inst_disk_1",
         "image"  : "$inst_image_id_1"
+        "created_at"  : "$created_timestamp_1"
       },
       {"..." : "..."},
       {"..." : "..."},
