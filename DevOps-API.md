@@ -268,6 +268,130 @@ ____
 
 ### Snapshots
 
-This domain allows authenticated users (with an active access-token) to create and manage VM resources.
+Snapshots are just disk-images of virtual-machines at a given point in time. They can they be used to spin up other machines which are exact copies of the imaged-machine very quickly. Note that machines must be shutdown to perform a snapshot, the shutdown process can be performed via this API. See below for details.
 
 ___
+
+___
+
+#### List Available Snapshots
+Get a list of all available snapshots. Snapshots are returned as a list of dictionaries.
+
+`GET /snapshots/`
+
+**Parameters**
+
+ Name       | Type       | Description                      | Optional
+----------- | ---------- | -------------------------------- | ------------------
+   token    | _string_   | Users temporary access token.    | No
+   username | _string_   | Creator of instances returned.   | Yes (Defaults to "ALL")
+
+    
+**RESPONSE**
+```json
+{
+  "code" : 200,
+  "snapshots" : [
+    { 
+        "name" : "$snap_name_1",
+        "id"   : "$snap_id_1",
+        "creator" : "$creator_name_1",
+        "inst_name" : "$instance_name_1",
+        "created_at" : "$creation_timestamp_1",
+        "description" : "$snapshot_description_1",
+      },
+      {"..." : "..."},
+      {"..." : "..."},
+    ]
+ }
+ ```
+
+___
+
+#### Get Specific Snapshot
+Get details about a specific snapshot by ID.
+
+`GET /snapshots/{snapshot_id}`
+
+**Parameters**
+
+ Name       | Type       | Description                      | Optional
+----------- | ---------- | -------------------------------- | ------------------
+   token    | _string_   | Users temporary access token.    | No
+
+    
+**RESPONSE**
+```json
+{
+  "code" : 200,
+  "snapshot" : { 
+        "name" : "$snap_name",
+        "id"   : "$snap_id",
+        "inst_name" : "$inst_name",
+        "creator" : "$creator_name",
+        "created_at" : "$creation_timestamp",
+        "description" : "$snapshot_description",
+      }
+ }
+ ```
+
+___
+
+#### Create New Snapshot
+Create a new snapshot of an existing Virtual-Machine instance. As said above, machines must be shut-down before they can be imaged. You can supply the `shutdown` parameter in the below `POST` to cause us to shutdown the virtual machine before imaging it, afterwards re-enabling it.
+
+`POST /snapshots/`
+
+**Parameters**
+
+ Name         | Type       | Description                               | Optional
+------------- | ---------- | ----------------------------------------- | ------------------
+   token      | _string_   | Users temporary access token.             | No
+snapshot_name | _string_   | Chosen name for the Snapshot (unique).    | No
+ instance_id  | _string_   | ID of an existing VM instance to image.   | No
+ shutdown     | _bool_     | Tell us to shutdown the running instance. | Yes (default = No)
+
+
+    
+**RESPONSE**
+```json
+{
+  "code" : 200,
+  "snapshot" : { 
+        "name" : "$snap_name",
+        "id"   : "$snap_id",
+        "inst_name" : "$inst_name",
+        "creator" : "$creator_name",
+        "created_at" : "$creation_timestamp",
+        "description" : "$snapshot_description",
+      }
+ }
+ ```
+
+___
+
+#### Delete Snapshot
+Deletes an existing snapshot. Right now only root user can delete snapshots.
+
+`DELETE /snapshots/{snapshot_id}`
+
+**Parameters**
+
+ Name         | Type       | Description                                            | Optional
+------------- | ---------- | -----------------------------------------------------  | ------------------
+   token      | _string_   | Users temporary access token.                          | No
+
+    
+**RESPONSE**
+```json
+{
+  "code" : 200,
+  "instance" : { 
+        "name" : "$snap_name",
+        "id"   : "$snap_id"
+      }
+ }
+ ```
+
+____
+____
