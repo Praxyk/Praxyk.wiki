@@ -15,12 +15,12 @@ This is a list of all possible API calls, the details of the parameters for each
    * `PATCH /users/{user}`
  * `/compute/` - VM creation, deletion, management.
    * `GET /compute/`
-   * `GET /compute/{instance_id}
+   * `GET /compute/{instance_id}`
    * `POST /compute/`
    * `DELETE /compute{instance_id}`
  * `/snapshots/` - VM-snapshot creation, deletion, management.
    * `GET /compute/`
-   * `GET /compute/{instance_id}
+   * `GET /compute/{instance_id}`
    * `POST /compute/`
    * `DELETE /compute{instance_id}`
  * `/tokens/`
