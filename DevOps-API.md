@@ -20,7 +20,7 @@ ___
 
 
 ### Users Route
-The users route (`/users/`) is used for all things related to individual users. This includes verifying a user (GET) to get a token, adding a new user (POST), and updating a user's info (PUT).
+The users route (`/users/`) is used for all things related to individual users. This includes creating a user (POST), partially/fully updating a user (PATCH), and getting limited info about a user (GET).
 
 ___
 
@@ -146,6 +146,7 @@ Get a list of all available instances. Instances are returned as a list of dicti
  Name       | Type       | Description                      | Optional
 ----------- | ---------- | -------------------------------- | ------------------
    token    | _string_   | Users temporary access token.    | No
+   username | _string_   | Creator of instances returned.   | Yes (Defaults to "ALL")
 
     
 **RESPONSE**
@@ -166,5 +167,72 @@ Get a list of all available instances. Instances are returned as a list of dicti
       {"..." : "..."},
       {"..." : "..."},
     ]
+ }
+ ```
+
+___
+
+#### Get Specific Instance
+Get a list of all available instances. Instances are returned as a list of dictionaries.
+
+`GET /compute/{instance_id}`
+
+**Parameters**
+
+ Name       | Type       | Description                      | Optional
+----------- | ---------- | -------------------------------- | ------------------
+   token    | _string_   | Users temporary access token.    | No
+
+    
+**RESPONSE**
+```json
+{
+  "code" : 200,
+  "instance" : { 
+        "name" : "$inst_name",
+        "id"   : "$inst_id",
+        "ip"   : "$inst_ip",
+        "creator" : "$creator_name",
+        "status" : "$inst_status",
+        "class"  : "$inst_class",
+        "disk"   : "$inst_disk",
+        "image"  : "$inst_image_id"
+      }
+ }
+ ```
+
+___
+
+#### Create New Instance
+Create a new Virtual-Machine instance. As of right now the only provider is Digital Ocean, that might change in the near future.
+
+`POST /compute/`
+
+**Parameters**
+
+ Name         | Type       | Description                           | Optional
+------------- | ---------- | ------------------------------------  | ------------------
+   token      | _string_   | Users temporary access token.         | No
+instance_name | _string_   | Chosen name of the instance (unique)  | No
+    image     | _string_   | ID of a boot-image (custom or public) | Yes (defaults to Ubuntu 14.04 x86)
+    class     | _string_   | Chosen name of the instance (unique)  | YES (defaults to 1GB/30GB DO Inst)      
+    Provider  | _string_   | Provider ID Tag (not used currently)  | Yes (defaults to "DO")
+
+
+    
+**RESPONSE**
+```json
+{
+  "code" : 200,
+  "instance" : { 
+        "name" : "$inst_name",
+        "id"   : "$inst_id",
+        "ip"   : "$inst_ip",
+        "creator" : "$creator_name",
+        "status" : "$inst_status",
+        "class"  : "$inst_class",
+        "disk"   : "$inst_disk",
+        "image"  : "$inst_image_id"
+      }
  }
  ```
