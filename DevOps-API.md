@@ -28,7 +28,7 @@ This is a list of all possible API calls, the details of the parameters for each
  * `/sshkeys/` - User SSH-key management.
    * `GET /sshkeys/` 
    * `POST /sshkeys/` 
-   * `DELETE /sshkeys/{$key_name}` 
+   * `DELETE /sshkeys/{key_name}` 
 
 
 ___
