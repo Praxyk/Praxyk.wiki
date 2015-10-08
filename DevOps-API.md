@@ -236,3 +236,38 @@ instance_name | _string_   | Chosen name of the instance (unique)  | No
       }
  }
  ```
+
+___
+
+#### Delete VM Instance
+Deletes a VM instance. Root user can delete any instance, other users can only delete their own.
+
+`DELETE /compute/{instance_id}`
+
+**Parameters**
+
+ Name         | Type       | Description                                            | Optional
+------------- | ---------- | -----------------------------------------------------  | ------------------
+   token      | _string_   | Users temporary access token.                          | No
+take_snapshot | _bool_     | Will cause the instance to be imaged before deletion.  | Yes (default = False)
+
+    
+**RESPONSE**
+```json
+{
+  "code" : 200,
+  "instance" : { 
+        "name" : "$inst_name",
+        "id"   : "$inst_id"
+      }
+ }
+ ```
+
+____
+____
+
+### Snapshots
+
+This domain allows authenticated users (with an active access-token) to create and manage VM resources.
+
+___
