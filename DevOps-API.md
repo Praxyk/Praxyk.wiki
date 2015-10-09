@@ -312,7 +312,6 @@ Get a list of all available snapshots. Snapshots are returned as a list of dicti
     { 
         "name" : "$snap_name_1",
         "id"   : "$snap_id_1",
-        "creator" : "$creator_name_1",
         "inst_name" : "$instance_name_1",
         "created_at" : "$creation_timestamp_1",
         "description" : "$snapshot_description_1",
@@ -345,7 +344,6 @@ Get details about a specific snapshot by ID.
         "name" : "$snap_name",
         "id"   : "$snap_id",
         "inst_name" : "$inst_name",
-        "creator" : "$creator_name",
         "created_at" : "$creation_timestamp",
         "description" : "$snapshot_description",
       }
