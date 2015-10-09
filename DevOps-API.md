@@ -289,8 +289,6 @@ Snapshots are just disk-images of virtual-machines at a given point in time. The
 
 ___
 
-___
-
 #### List Available Snapshots
 Get a list of all available snapshots. Snapshots are returned as a list of dictionaries.
 
@@ -410,3 +408,39 @@ Deletes an existing snapshot. Right now only root user can delete snapshots.
 
 ____
 ____
+
+### SSH Keys
+
+SSHKeys can be set for each user in the DevOps database, then when that user creates a virtual machine instance, the ssh key for that user will be automatically added to the instance. This allows the user to log into their new instance immediately without having to configure passwords.
+
+
+#### Create SSH Key for User
+Create a new SSH key entry in the database and stored on Digital Ocean's servers. As said above, after this is done, anytime this user makes a VM instance they will be able to log in just by giving their ssh-key password..
+
+`POST /sshkeys/`
+
+**Parameters**
+
+ Name         | Type       | Description                               | Optional
+------------- | ---------- | ----------------------------------------- | ------------------
+   token      | _string_   | Users temporary access token.             | No
+  username    | _string_   | User that the key will apply to.          | Yes (defaults to caller)
+ key_name     | _string_   | A short name for the key                  | No
+pubkey_text   | _string_   | The raw public key text for the key.      | No
+fingerprint   | _string_   | The fingerprint for the ssh key.          | Yes (not currently used)
+
+
+    
+**RESPONSE**
+```json
+{
+  "code" : 200,
+  "key"  : {
+             "name" : "$keyname",
+             "username" : "$username",
+             "keyid"    : "$keyid"
+           }
+ }
+ ```
+
+___
