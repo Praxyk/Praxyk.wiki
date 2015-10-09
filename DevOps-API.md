@@ -364,6 +364,7 @@ Create a new snapshot of an existing Virtual-Machine instance. As said above, ma
    token      | _string_   | Users temporary access token.             | No
 snapshot_name | _string_   | Chosen name for the Snapshot (unique).    | No
  instance_id  | _string_   | ID of an existing VM instance to image.   | No
+description   | _string_   | Short description of the snapshot.        | Yes (default = "")
  shutdown     | _bool_     | Tell us to shutdown the running instance. | Yes (default = No)
 
 
@@ -376,7 +377,6 @@ snapshot_name | _string_   | Chosen name for the Snapshot (unique).    | No
         "name" : "$snap_name",
         "id"   : "$snap_id",
         "inst_name" : "$inst_name",
-        "creator" : "$creator_name",
         "created_at" : "$creation_timestamp",
         "description" : "$snapshot_description",
       }
