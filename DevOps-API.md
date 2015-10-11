@@ -59,7 +59,7 @@ Add a new user to the system. Username must be unique. Only users with root priv
 ```json
 {
   "code" : 200,
-  "name" : "$new_username",
+  "username" : "$new_username",
   "email": "$new_email"
  }
  ```
@@ -81,7 +81,7 @@ To update an existing user, perform the action below. This action must be authen
 ```json
 {
  "code" : 200,
- "name" : "$username",
+ "username" : "$username",
  "email": "$user_email"
  }
  ```
