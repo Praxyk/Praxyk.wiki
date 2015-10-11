@@ -51,7 +51,7 @@ Add a new user to the system. Username must be unique. Only users with root priv
 ----------- | ---------- | ----------------------------------- | ------------------
    name     | _string_   | The username of the new user        | No
    email    | _string_   | The email associated with the user  | No
-   pwd      | _string_   | Password for the new user           | No
+   password | _string_   | Password for the new user           | No
    auth     | _int_      | The auth level for the new user.    | No
    token    | _string_   | 512-bit auth token for root user.   | No
  
@@ -75,7 +75,7 @@ To update an existing user, perform the action below. This action must be authen
 ----------- | ---------- | ----------------------------------- | ------------------
    token    | _string_   | Users temporary access token.       | No
    email    | _string_   | The email associated with the user  | Yes
-   pwd      | _string_   | Updated password for the user       | Yes
+   password | _string_   | Updated password for the user       | Yes
  
 **RESPONSE**
 ```json
