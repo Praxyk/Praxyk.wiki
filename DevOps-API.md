@@ -296,7 +296,6 @@ Get a list of all available snapshots. Snapshots are returned as a list of dicti
  Name       | Type       | Description                      | Optional
 ----------- | ---------- | -------------------------------- | ------------------
    token    | _string_   | Users temporary access token.    | No
-   username | _string_   | Creator of instances returned.   | Yes (Defaults to "ALL")
 
     
 **RESPONSE**
