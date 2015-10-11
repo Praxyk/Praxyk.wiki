@@ -102,7 +102,7 @@ This returns the users info given a name and a auth token for that user or root.
 ```json
 {
   "code" : 200,
-  "name" : "$username",
+  "username" : "$username",
   "email": "$user_email",
   "instances" : ["$inst_id", "$inst_id_2", "$inst_id_n"],
  }
