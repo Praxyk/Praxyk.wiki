@@ -12,7 +12,7 @@ This is a list of all possible API calls, the details of the parameters for each
  * `/users/` - User creation, deletion, management.
    * `GET /users/{user}`
    * `POST /users/`
-   * `PATCH /users/{user}`
+   * `PUT /users/{user}`
  * `/compute/` - VM creation, deletion, management.
    * `GET /compute/`
    * `GET /compute/{instance_id}`
@@ -36,7 +36,7 @@ ___
 
 
 ### Users Route
-The users route (`/users/`) is used for all things related to individual users. This includes creating a user (POST), partially/fully updating a user (PATCH), and getting limited info about a user (GET).
+The users route (`/users/`) is used for all things related to individual users. This includes creating a user (POST), partially/fully updating a user (PUT), and getting limited info about a user (GET).
 
 ___
 
@@ -67,7 +67,7 @@ ___
 #### Update an Existing User
 To update an existing user, perform the action below. This action must be authenticated by a token either from the given user or from the root user.
 
-`PATCH /users/{user}`
+`PUT /users/{user}`
 
 **Parameters**
 
