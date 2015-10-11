@@ -135,11 +135,8 @@ This is used to get a temp access token that authorizes and validates the given 
 ```json
 {
   "code" : 200,
-  "name" : "$username",
-  "token": {
-      "val" : "$token_str",
-      "expires_at" : {"$datetime"}
-    }
+  "username" : "$username",
+  "token" : "$token_str",
  }
  ```
 
