@@ -10,7 +10,7 @@ The devops_client program is a python script that wraps around the DevOps API an
 Run the following commands in a terminal to get the script up and running.
 
 ```sh
-curl https://raw.githubusercontent.com/jhallard/praxyk/devops/devops/client/devops_client.py ~/.devops_client
+curl https://raw.githubusercontent.com/jhallard/praxyk/devops/devops/client/devops_client.py > ~/.devops_client
 sudo ln -s ~/.devops_client /usr/bin/devops_client
 mkdir -p ~/.praxykdevops/client/
 devops_client setup
