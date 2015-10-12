@@ -22,6 +22,8 @@ When setting up ssh-keys, it will first look for a key at `~/.ssh/id_rsa`. If on
 
 SSHKeys are important because your public key gets uploaded to every VM that you make, which allows you to login immediately using only the password for the key. If you don't have ssh-keys set up, a root password will be emailed to my personal email and I'll have to forward it to you, which is a pain. 
 
+**Note** - If you want to set-up your client so you can work from multiple machines, just do the setup process on the next machine and skip the password changing step. If you create a new SSH key, that one will also be uploaded to any new VMs that you create, it unfortunately will not be added to existing VMs. You can also just copy the keys over to your other compute via flash-drive and you will be able to log right in 
+
 After you have the your ssh-key setup the script will exit and you will be set to make some virtual machines.
 
 #### Commands
