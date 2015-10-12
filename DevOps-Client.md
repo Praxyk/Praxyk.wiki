@@ -82,6 +82,42 @@ Inst Creator: root
 Created At : 2015-10-02 21:52:12
 ```
 
+**Making your first VM**
+Here's how to make your first virtual machine
+```sh
+devops_client create instance
+```
+
+This will walk you through the steps of choosing an instance name, a VM size, a boot-image, and then will make the VM for you. Name the VM something good, not too short, include your name or initials maybe. Names cannot have underscores, only dashes. For a size, choose '2gb' to start, it's more than enough to mess around with. Save the '4gb' VMs for when we are actually doing real work in the future. For the boot-image, right now it will only show `ubuntu 14.04 x64`. This is a blank, default Ubuntu image. After people start adding custom VM snapshots, the snapshots will show up here as options. If you choose a snapshot as a boot-image, the VM you create will be an exact copy of the VM that the snapshot was taken of.
+
+Once you have selected the above options and confirmed them, the creation process will start. This can take up to 3 minutes, so wait for it to finish. When it is done, you will get a description of the VM you just made.
+Note the IP address shown in the description, if you ever lose this value just run
+```sh
+devops_client get instance
+```
+And choose your instance name to get a description of the instance including the IP.
+
+**Logging in to the new VM**
+
+Since you did set up ssh-keys earlier, you can log right in to your new vm. Grab the IP address of your VM, and do the following command.
+```sh
+ssh root@$IP_ADDRESS
+```
+You will be prompted for the password to your ssh key (or won't if you didn't set a password for it), after which you will see a blank prompt. Congrats, you're logged into your instance as root. You don't normally want to do this though, so start by making a user account and setting the password for it. 
+
+Try running the following to get started 
+```sh
+useradd $username -m # create a user with name $username, make them a home dir at /home/$username/
+sudo adduser $username sudo # add your account to the sudoers file
+passwd $username # set a password for your account
+su $username # change user to $username
+sudo apt-get install vim tmux git build-essential inxi python-pip node nodejs npm
+```
+
+In the future, ssh into the VM by doing the following
+```sh
+ssh $username@IP_ADDRESS
+```
 
 #### Help
 If you ever need help with the script, you can run 
