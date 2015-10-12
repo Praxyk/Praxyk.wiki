@@ -36,6 +36,7 @@ devops_client $action [$noun]
 Valid actions are [setup, login, create, destroy, get, update]. Valid nouns are [user, users, instance, instances, snapshot, snapshots]. A noun is required for all actions except for login and setup.
 
 **Setup Action**
+
 ```sh
 devops_client setup
 ```
@@ -85,6 +86,7 @@ Created At : 2015-10-02 21:52:12
 ```
 
 **Making your first VM**
+
 Here's how to make your first virtual machine
 ```sh
 devops_client create instance
