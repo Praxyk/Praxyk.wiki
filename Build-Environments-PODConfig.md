@@ -4,12 +4,25 @@ Prediction on Demand is a service that has actively running ML models encapsulat
 
 **Build Script as of 10/4/2015**
 
-This will install the necessary tesseract-ocr ML library and other dependencies on an Ubuntu 14.04 VM.
+This will install the necessary Tesseract library and other dependencies on an Ubuntu 14.04 VM.
 ```sh
-sudo apt-get install cmake swig python-dev tesseract-ocr-dev libtiff-dev libleptonica-dev libfann-dev
+sudo apt-get install cmake swig python-dev libleptonica-dev libfann-dev libicu-dev libpango1.0-dev libcairo2-dev
+git clone https://github.com/tesseract-ocr/tesseract -b 3.02.02
+cd tesseract
+./autogen.sh
+./configure
+sudo make install
+cd ..
 git clone https://github.com/tesseract-ocr/tessdata
 sudo cp -r tessdata/* /usr/share/tesseract-ocr/tessdata
 ```
+
+**Building Praxyk's POD code**
+The Praxyk POD library can be built with the following command.
+```
+```
+
+TODO: adding custom Tesseract training data
 
 **The LD_LIBRARY_PATH Environment Variable**
 
