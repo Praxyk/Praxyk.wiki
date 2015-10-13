@@ -111,8 +111,8 @@ This returns the users info given a name and a auth token for that user or root.
  ```
 
 
-#### Get a User's Info
-This returns the users info given a name and a auth token for that user or root.
+#### Get All User's Info
+This gets information on all existing users, can only be run by users with root privileges. 
 
 `GET /users/`
 
