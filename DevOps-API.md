@@ -175,7 +175,7 @@ Get a list of all available instances. Instances are returned as a list of dicti
         "status" : "$inst_status_1",
         "class"  : "$inst_class_1",
         "disk"   : "$inst_disk_1",
-        "image"  : "$inst_image_id_1"
+        "image"  : "$inst_image_id_1",
         "created_at"  : "$created_timestamp_1"
       },
       {"..." : "..."},
@@ -210,7 +210,8 @@ Get a list of all available instances. Instances are returned as a list of dicti
         "status" : "$inst_status",
         "class"  : "$inst_class",
         "disk"   : "$inst_disk",
-        "image"  : "$inst_image_id"
+        "image"  : "$inst_image_id",
+        "created_at"  : "$created_timestamp"
       }
  }
  ```
@@ -246,7 +247,8 @@ instance_name | _string_   | Chosen name of the instance (unique)  | No
         "status" : "$inst_status",
         "class"  : "$inst_class",
         "disk"   : "$inst_disk",
-        "image"  : "$inst_image_id"
+        "image"  : "$inst_image_id",
+        "created_at"  : "$created_timestamp"
       }
  }
  ```
