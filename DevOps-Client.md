@@ -11,6 +11,7 @@ Run the following commands in a terminal to get the script up and running.
 
 ```sh
 curl https://raw.githubusercontent.com/jhallard/praxyk/devops/devops/client/devops_client.py > ~/.devops_client
+chmod +x ~/.devops_client 
 sudo ln -s ~/.devops_client /usr/bin/devops_client
 mkdir -p ~/.praxykdevops/client/
 devops_client setup
