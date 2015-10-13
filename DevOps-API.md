@@ -102,9 +102,39 @@ This returns the users info given a name and a auth token for that user or root.
 ```json
 {
   "code" : 200,
-  "username" : "$username",
-  "email": "$user_email",
-  "instances" : ["$inst_id", "$inst_id_2", "$inst_id_n"],
+  "user" : {
+     "username" : "$username",
+     "email": "$user_email",
+     "instances" : ["$inst_id", "$inst_id_2", "$inst_id_n"]
+   }
+ }
+ ```
+
+
+#### Get a User's Info
+This returns the users info given a name and a auth token for that user or root.
+
+`GET /users/`
+
+**Parameters**
+
+ Name       | Type       | Description                      | Optional
+----------- | ---------- | -------------------------------- | ------------------
+   token    | _string_   | Users temporary access token.    | No
+
+**RESPONSE**
+```json
+{
+  "code" : 200,
+  "users" : [
+    {
+      "username" : "$username_1",
+      "email": "$user_email_1",
+      "instances" : ["$inst_id", "$inst_id_2", "$inst_id_n"]
+     },
+     {"..." : "..."},
+     {"..." : "..."}
+   ]
  }
  ```
  
