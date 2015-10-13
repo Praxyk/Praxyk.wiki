@@ -16,13 +16,18 @@ cd ..
 git clone https://github.com/tesseract-ocr/tessdata
 sudo cp -r tessdata/* /usr/share/tesseract-ocr/tessdata
 ```
+TODO: adding custom Tesseract training data
 
 **Building Praxyk's POD code**
-The Praxyk POD library can be built with the following command.
+The Praxyk POD library can be built with the following commands.
+```sh
+git clone https://github.com/jhallard/Praxyk -b pod
+mkdir Praxyk/pod/build
+cd Praxyk/pod/build
+cmake ..
+sudo make install
 ```
-```
-
-TODO: adding custom Tesseract training data
+TODO: Remove automatic checkout of pod branch when it's merged in
 
 **The LD_LIBRARY_PATH Environment Variable**
 
