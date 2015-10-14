@@ -24,10 +24,12 @@ Users with a valid auth token can make `GET` requests to the results page, where
 
 A `GET` request to `/results/` will receive the response:
 
-```{
+```
+{
   "code" : 200,
   "transaction_ids" : ["$transaction_id1", "$transaction_id2", ...],
-}```
+}
+```
 
 ##### Example Usage
 Through the website:
