@@ -24,10 +24,10 @@ Users with a valid auth token can make `GET` requests to the results page, where
 
 A `GET` request to `/results/` will receive the response:
 
-`{
+```{
   "code" : 200,
   "transaction_ids" : ["$transaction_id1", "$transaction_id2", ...],
-}`
+}```
 
 ##### Example Usage
 Through the website:
@@ -36,10 +36,12 @@ Users can log in and use the UI to upload images or send text to be processed wi
 In order to make a direct API call outside of the web UI, a valid auth token will need to be present in the `POST` body and the image/text data will need to be present in the HTTP request header. Any request without a valid auth token will be thrown out. Registered users can retrieve their auth token by making a `GET` call to api.praxyk.com/users/{username}
 
 A successful API request will receive the response:
-`{
+```
+{
   "code" : 200,
   "transaction_id" : "$transaction_id",
-}`
+}
+```
 
 Following this, the server will redirect to `/results/`
 
