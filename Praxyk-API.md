@@ -1,0 +1,213 @@
+### Praxyk API Documentation
+
+#### Overview
+The API is our contract with all users of Praxyk services that defines exactly how to get data in and results out of our servers. Even the [main website](www.praxyk.com) is just a fancy wrapper around this API. At a high level, the API needs to allow users to do a few things.
+ * Manage their user account. This includes registering an account, updating their information, and being able to query for information on their account. It also involved authenticating requests and managing transaction history.
+ * Interact with our internal models. This mostly involved giving the users an interface to upload information to our servers to be analyzed.
+ * Receive the results of their prediction requests. 
+
+
+#### API Routes
+
+**API Base** - `api.praxyk.com`
+
+ * `/users/`
+   * `GET /users/{user_id}`
+   * `POST /users/`
+   * `PUT /users/{user_id}`
+   * `DELETE /users/{user_id}`
+ * `/tokens/`
+   * `POST /tokens/`
+ * `/pod/`
+   * `GET /pod/`
+   * `/pod/ocr/`
+     * `GET /pod/ocr/`
+     * `POST /pod/ocr/`
+   * `/pod/bayes_spam/`
+     * `GET /pod/bayes_spam/`
+     * `POST /pod/bayes_spam/`
+ * `/tlp/`
+ * `/transactions/`
+   * `GET /transactions/`
+   * `GET /transactions/page/{page_num}`
+   * `DELETE /transactions/{transaction_id}`
+ * `/results/`
+   * `GET /results/{transaction_id}` 
+
+___
+___
+
+
+### Users Route
+The users route (`/users/`) is used for all things related to individual users. This includes creating a user (POST), partially/fully updating a user (PUT), and getting limited info about a user (GET).
+
+___
+
+#### Add a New User
+Add a new user to the system. Username must be unique. Only users with root priviledges can add users to the system.
+
+`POST /users/`
+
+**Parameters**
+
+ Name       | Type       | Description                         | Optional
+----------- | ---------- | ----------------------------------- | ------------------
+   name     | _string_   | The username of the new user        | No
+   email    | _string_   | The email associated with the user  | No
+   password | _string_   | Password for the new user           | No
+ 
+**RESPONSE**
+```json
+{
+  "code" : 200,
+  "user" : {
+    "username" : "$new_username",
+    "email": "$new_email"
+  } 
+}
+ ```
+___
+#### Update an Existing User
+To update an existing user, perform the action below. This action must be authenticated by a token from the user being updated.
+
+`PUT /users/{username}`
+
+**Parameters**
+
+ Name       | Type       | Description                         | Optional
+----------- | ---------- | ----------------------------------- | ------------------
+   token    | _string_   | Users temporary access token.       | No
+   email    | _string_   | The email associated with the user  | Yes
+   password | _string_   | Updated password for the user       | Yes
+ 
+**RESPONSE**
+```json
+{
+ "code" : 200,
+  "user" : {
+    "username" : "$new_username",
+    "email": "$new_email"
+  } 
+ }
+ ```
+___
+
+#### Get a User's Info
+This returns information on a user, their transactions, and results.
+
+`GET /users/{username}`
+
+**Parameters**
+
+ Name       | Type       | Description                      | Optional
+----------- | ---------- | -------------------------------- | ------------------
+   token    | _string_   | Users temporary access token.    | No
+trans_limit | _int_      | Limit the number of transactions returned. | Yes (default = 10 most recent)
+**RESPONSE**
+```json
+{
+  "code" : 200,
+  "user" : {
+     "username" : "$username",
+     "email": "$user_email",
+     "transactions" : ["$trans_id1", "$trans_id2", "$trans_id3", "..."]
+   }
+ }
+ ```
+
+___
+
+#### Delete A User
+This call will remove the given user's account from our system, including all stored result-data. Transaction history will be kept until last bill is paid.
+
+`DELETE /users/{username}`
+
+**Parameters**
+
+ Name       | Type       | Description                         | Optional
+----------- | ---------- | ----------------------------------- | ------------------
+   token    | _string_   | Users temporary access token.       | No
+   name     | _string_   | The username of the new user        | No
+
+**RESPONSE**
+```json
+{
+  "code" : 200,
+  "user" : {
+    "username" : "$new_username",
+    "email": "$new_email"
+  } 
+}
+ ```
+___
+___
+
+
+### Tokens
+Tokens are used to perform requests, but they are temporary and thus the user must be revalidated every once in a while.
+
+___
+
+#### Validate a User, get an Access Token
+This is used to get a temp access token that authorizes and validates the given user.
+
+`POST /tokens/`
+
+**Parameters**
+
+ Name       | Type       | Description                              | Optional
+----------- | ---------- | ---------------------------------------- | ------------------
+ username   | _string_   | the name of the user being validated.    | No
+ password   | _string_   | The user's password.                     | No
+
+ 
+**RESPONSE**
+```json
+{
+  "code" : 200,
+  "username" : "$username",
+  "token" : "$token_str",
+ }
+ ```
+
+___
+___
+
+
+### POD
+`api.praxyk.com/pod/` is the high-level route for all Prediction on Demand services. This route is used to pass data that needs analysis to specific POD models, the actual predictions made on the data that is passed in available through the `/results/{transaction_id}` route, where `transaction_id` is an ID that uniquely identifies your request through the Praxyk API. 
+
+
+
+
+##### Query Results
+`api.praxyk.com/results/`
+
+Users with a valid auth token can make `GET` requests to the results page, where a list of jobs will be displayed with the request and result (if the job is finished). If the user has enabled push notifications, in-progress jobs will be updated by the server. Otherwise, the user will need to refresh the page to refresh the data.
+
+A `GET` request to `/results/` will receive the response:
+
+```
+{
+  "code" : 200,
+  "transaction_ids" : ["$transaction_id1", "$transaction_id2", ...],
+}
+```
+
+##### Example Usage
+Through the website:
+Users can log in and use the UI to upload images or send text to be processed with all of the details handled for them.
+
+In order to make a direct API call outside of the web UI, a valid auth token will need to be present in the `POST` body and the image/text data will need to be present in the HTTP request header. Any request without a valid auth token will be thrown out. Registered users can retrieve their auth token by making a `GET` call to api.praxyk.com/users/{username}
+
+A successful API request will receive the response:
+```
+{
+  "code" : 200,
+  "transaction_id" : "$transaction_id",
+}
+```
+
+Following this, the server will redirect to `/results/`
+
+When the requested job is finished the server will push a notification to the user who made the request if the user has allowed notifications through their browser or in the `POST` request.
