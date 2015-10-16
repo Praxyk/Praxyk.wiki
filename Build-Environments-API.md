@@ -1,1 +1,29 @@
 ### API-Server Config
+
+The Praxyk API is hosted on a single main server as a Flask application. All requests to `api.praxyk.com` will be forwarded to this server to be handled.
+
+#### Requirements
+On a fresh Ubuntu 14.04 x64 instance, use the following install script to setup the server environment.
+
+```sh
+sudo apt-get update
+sudo apt-get install python-pip mysql-client python-sqlalchemy 
+sudo pip install flask flask-security flask-httpauth flask-restful
+```
+
+#### Setup
+All of the code needed to run the API server is under the `/praxyk/api/` directory, but the config files needed to actually access the databases and other services are not located in the repository. Ask a team member for these config files if you need them.
+
+Start by getting the most recent API code.
+```sh
+git clone -b api https://github.com/jhallard/praxyk
+```
+
+Go into the `api` directory, and launch the Flask app.
+```sh
+cd praxyk/api/
+./api_server.py --local ~/.praxyk/config/config ~/.praxyk/dbconfig/config
+> Running on 127.0.0.1:5000
+```
+
+The above command launches the app on `localhost`, to expose the API to the external world simply don't give the `--local` flag.
