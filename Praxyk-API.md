@@ -1,7 +1,7 @@
 ### Praxyk API Documentation
 
 #### Overview
-The API is our contract with all users of Praxyk services that defines exactly how to get data in and results out of our servers. Even the [main website](www.praxyk.com) is just a fancy wrapper around this API. At a high level, the API needs to allow users to do a few things.
+The API is our contract with all users of Praxyk services that defines exactly how to get data in and results out of our servers. Even the [main website](http://www.praxyk.com) is just a fancy wrapper around this API. At a high level, the API needs to allow users to do a few things.
  * Manage their user account. This includes registering an account, updating their information, and being able to query for information on their account. It also involved authenticating requests and managing transaction history.
  * Interact with our internal models. This mostly involved giving the users an interface to upload information to our servers to be analyzed.
  * Receive the results of their prediction requests. 
