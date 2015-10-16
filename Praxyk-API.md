@@ -216,6 +216,9 @@ This route can be used to access a user's entire history of transactions. Users 
 ----------- | ---------- | --------------------------------------------- | ------------------
    token    | _string_   | Users temporary access token.                 | No
    page     | _int_      | The 'page' of transactions you want returned. | Yes (defaults to 0)
+   pages    | _int_      | The number of pages to be returned (from `start_page` if provided or 0 if not) | Yes (defaults to 0)
+page_size   | _int_      | The number of results on each page returned.  | Yes (defaults to 100)
+start_page  | _int_      | Only valid when used with `pages`, tells us the start page to return.  | Yes (defaults to 100)
 
  
 **RESPONSE**
