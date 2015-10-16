@@ -23,7 +23,7 @@ returns
 }
 ```
 
-Every paginated route can takes the following arguments 
+Every paginated route can take any of the following optional arguments 
  * `page_size` - Page-size tells us how many items to put on each page. The default is 100.
  * `page=X` - This tells us to return a single page, given by X, of size `page_size`.
  * `pages=X` - This tells us to return a X pages, starting from 0.
