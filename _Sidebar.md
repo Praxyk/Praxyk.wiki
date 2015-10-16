@@ -1,6 +1,6 @@
 [Praxyk Wiki Home](https://github.com/jhallard/Praxyk/wiki)
 
-[API Docs](https://github.com/jhallard/Praxyk/wiki/API)
+[API Docs](https://github.com/jhallard/Praxyk/wiki/Praxyk-API)
 
 [Build and Config](https://github.com/jhallard/Praxyk/wiki/Build-Environments)
  * [Master Server Config](https://github.com/jhallard/Praxyk/wiki/Build-Environments-Master)
