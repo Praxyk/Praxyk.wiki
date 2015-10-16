@@ -273,6 +273,39 @@ After making a request to a Praxyk service, the user is returned a transaction I
 }
  ```
 
+___
+
+#### Update a Transaction
+There are times when a user might want to change an active transaction, to cancel one in progress for instance. To do such they can use the route described below.
+
+
+`PUT /transactions/{trans_id}`
+
+**Parameters**
+
+ Name       | Type       | Description                                   | Optional
+----------- | ---------- | --------------------------------------------- | ------------------
+   token    | _string_   | Users temporary access token.                 | No
+   cancel   | _bool_     | Flag, if true any in-progress processing will stop.   | Yes
+
+ 
+**RESPONSE**
+```json
+{
+  "code" : 200,
+  "username" : "$username",
+  "transaction" :
+    {
+      "id" : "$trans_id",
+      "command_url" : "$command_url",
+      "data_url" : "$data_url",
+      "results_url" : "api.praxyk.com/results/$trans_id",
+      "status"   : "canceled",
+      "created_at" : "$created_at"
+    }
+}
+ ```
+
 
 
 
