@@ -24,12 +24,13 @@ returns
 ```
 
 Every paginated route can take any of the following optional arguments 
+ * `pagination` - Boolean, if false we dump all resources to the user in a list. Defaults to true.
  * `page_size` - Page-size tells us how many items to put on each page. The default is 100.
  * `page=X` - This tells us to return a single page, given by X, of size `page_size`.
  * `pages=X` - This tells us to return X pages, starting from 0.
  * `start_page=X&pages=Y` - This tells us a starting page, and how many pages you want to grab from that start.
 
-If conflicting arguments are given (example `pages=5&start_page=1&pages=8`) we will default to the last valid setting (so `start_page=1&pages=8` in this case).
+If conflicting arguments are given (example `pages=5&start_page=1&pages=8`) we will default to the last valid setting (so `start_page=1&pages=8` in this case). The exception to this is if the `pagination=false` flag is given, in which case all resources will be given to the user.
 
 
 #### API Routes
@@ -69,7 +70,7 @@ The users route (`/users/`) is used for all things related to individual users. 
 ___
 
 #### Add a New User
-Add a new user to the system. Username must be unique. Only users with root priviledges can add users to the system.
+Add a new user to the system. Only users with root priviledges can add users to the system.
 
 `POST /users/`
 
@@ -77,7 +78,6 @@ Add a new user to the system. Username must be unique. Only users with root priv
 
  Name       | Type       | Description                         | Optional
 ----------- | ---------- | ----------------------------------- | ------------------
-   name     | _string_   | The username of the new user        | No
    email    | _string_   | The email associated with the user  | No
    password | _string_   | Password for the new user           | No
  
@@ -86,8 +86,8 @@ Add a new user to the system. Username must be unique. Only users with root priv
 {
   "code" : 200,
   "user" : {
-    "username" : "$new_username",
-    "email": "$new_email"
+    "email": "$new_email",
+    "created_at" : "$creation_time"
   } 
 }
  ```
@@ -118,7 +118,7 @@ To update an existing user, perform the action below. This action must be authen
 ___
 
 #### Get a User's Info
-This returns information on a user, their transactions, and results.
+This returns information on a user, their transactions, and results. Note that the transactions are returned as a URL through which the caller can get paginated transaction information.
 
 `GET /users/{username}`
 
@@ -127,7 +127,7 @@ This returns information on a user, their transactions, and results.
  Name       | Type       | Description                      | Optional
 ----------- | ---------- | -------------------------------- | ------------------
    token    | _string_   | Users temporary access token.    | No
-trans_limit | _int_      | Limit the number of transactions returned. | Yes (default = 10 most recent)
+
 **RESPONSE**
 ```json
 {
@@ -135,7 +135,8 @@ trans_limit | _int_      | Limit the number of transactions returned. | Yes (def
   "user" : {
      "username" : "$username",
      "email": "$user_email",
-     "transactions" : ["$trans_id1", "$trans_id2", "$trans_id3", "..."]
+     "created_at" : "$creation_time",
+     "transactions" : "api.praxyk.com/transactions/"
    }
  }
  ```
@@ -152,7 +153,6 @@ This call will remove the given user's account from our system, including all st
  Name       | Type       | Description                         | Optional
 ----------- | ---------- | ----------------------------------- | ------------------
    token    | _string_   | Users temporary access token.       | No
-   name     | _string_   | The username of the new user        | No
 
 **RESPONSE**
 ```json
@@ -160,7 +160,8 @@ This call will remove the given user's account from our system, including all st
   "code" : 200,
   "user" : {
     "username" : "$new_username",
-    "email": "$new_email"
+    "email": "$new_email",
+    "created_at" : "$creation_time"
   } 
 }
  ```
@@ -182,7 +183,7 @@ This is used to get a temp access token that authorizes and validates the given 
 
  Name       | Type       | Description                              | Optional
 ----------- | ---------- | ---------------------------------------- | ------------------
- username   | _string_   | the name of the user being validated.    | No
+ email      | _string_   | the email of the user being validated.   | No
  password   | _string_   | The user's password.                     | No
 
  
@@ -215,6 +216,7 @@ This route can be used to access a user's entire history of transactions. Users 
  Name       | Type       | Description                                   | Optional
 ----------- | ---------- | --------------------------------------------- | ------------------
    token    | _string_   | Users temporary access token.                 | No
+ pagination | _bool_     | If false, all results are dumped to the user. | Yes (defaults to false)
    page     | _int_      | The 'page' of transactions you want returned. | Yes (defaults to 0)
    pages    | _int_      | The number of pages to be returned (from `start_page` if provided or 0 if not) | Yes (defaults to 0)
 page_size   | _int_      | The number of results on each page returned.  | Yes (defaults to 100)
