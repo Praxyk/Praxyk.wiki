@@ -13,9 +13,9 @@ A Python RuntimeError will be thrown if the file does not exist.
 
 ## Spam Detection
 
-Spam detection is done through the FANN (Fast Artificial Neural Network) library. The exposed functionality takes in a string and returns the change (0.0-1.0) that the string is a spam message. To access it, run Python and run the following:
+Spam detection is done through the MLPack library. The exposed functionality takes in a string filename and returns a boolean indicating that the string is a spam message(or not). To access it, run Python and run the following:
 
 ```
 import praxyk
-spam_chance = praxyk.get_spam_chance(msg)
+spam_chance = praxyk.get_spam_chance(filename)
 ```
