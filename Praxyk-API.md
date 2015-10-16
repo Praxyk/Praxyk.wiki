@@ -29,7 +29,7 @@ The API is our contract with all users of Praxyk services that defines exactly h
  * `/tlp/`
  * `/transactions/`
    * `GET /transactions/`
-   * `GET /transactions/page/{page_num}`
+   * `GET /transactions/{transaction_id}`
    * `DELETE /transactions/{transaction_id}`
  * `/results/`
    * `GET /results/{transaction_id}` 
