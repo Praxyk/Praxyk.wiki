@@ -231,8 +231,9 @@ start_page  | _int_      | Only valid when used with `pages`, tells us the start
       "id" : "$trans_id1",
       "command_url" : "$command_url1",
       "data_url" : "$data_url1",
+      "results_url" : "api.praxyk.com/results/$trans_id1",
       "status"   : "$status1",
-      "created_at", : "$created_at1"
+      "created_at" : "$created_at1"
     },
     {"..." : "..."},
     {"..." : "..."}
@@ -242,8 +243,8 @@ start_page  | _int_      | Only valid when used with `pages`, tells us the start
 
 ___
 
-#### Get All User Transactions
-This route can be used to access a user's entire history of transactions. Users must be authorized with an auth token to perform this request, and they can only access their own transaction history.
+#### Get a Single Transaction
+After making a request to a Praxyk service, the user is returned a transaction ID. They can use that ID to call a route under this category, which will return the specifics of that instance.
 
 
 `GET /transactions/`
@@ -253,10 +254,6 @@ This route can be used to access a user's entire history of transactions. Users 
  Name       | Type       | Description                                   | Optional
 ----------- | ---------- | --------------------------------------------- | ------------------
    token    | _string_   | Users temporary access token.                 | No
-   page     | _int_      | The 'page' of transactions you want returned. | Yes (defaults to 0)
-   pages    | _int_      | The number of pages to be returned (from `start_page` if provided or 0 if not) | Yes (defaults to 0)
-page_size   | _int_      | The number of results on each page returned.  | Yes (defaults to 100)
-start_page  | _int_      | Only valid when used with `pages`, tells us the start page to return.  | Yes (defaults to 100)
 
  
 **RESPONSE**
@@ -264,8 +261,16 @@ start_page  | _int_      | Only valid when used with `pages`, tells us the start
 {
   "code" : 200,
   "username" : "$username",
-  "token" : "$token_str",
- }
+  "transaction" :
+    {
+      "id" : "$trans_id",
+      "command_url" : "$command_url",
+      "data_url" : "$data_url",
+      "results_url" : "api.praxyk.com/results/$trans_id",
+      "status"   : "$status",
+      "created_at" : "$created_at"
+    }
+}
  ```
 
 
