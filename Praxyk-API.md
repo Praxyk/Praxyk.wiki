@@ -87,6 +87,7 @@ Add a new user to the system. Only users with root priviledges can add users to 
   "code" : 200,
   "user" : {
     "email": "$new_email",
+    "userid" : "$user_id",
     "created_at" : "$creation_time"
   } 
 }
@@ -95,7 +96,7 @@ ___
 #### Update an Existing User
 To update an existing user, perform the action below. This action must be authenticated by a token from the user being updated.
 
-`PUT /users/{username}`
+`PUT /users/{userid}`
 
 **Parameters**
 
@@ -111,6 +112,7 @@ To update an existing user, perform the action below. This action must be authen
  "code" : 200,
   "user" : {
     "username" : "$new_username",
+    "userid" : "$user_id",
     "email": "$new_email"
   } 
  }
@@ -120,7 +122,7 @@ ___
 #### Get a User's Info
 This returns information on a user, their transactions, and results. Note that the transactions are returned as a URL through which the caller can get paginated transaction information.
 
-`GET /users/{username}`
+`GET /users/{userid}`
 
 **Parameters**
 
@@ -136,6 +138,7 @@ This returns information on a user, their transactions, and results. Note that t
      "username" : "$username",
      "email": "$user_email",
      "created_at" : "$creation_time",
+     "userid" : "$user_id",
      "transactions" : "api.praxyk.com/transactions/"
    }
  }
@@ -146,7 +149,7 @@ ___
 #### Delete A User
 This call will remove the given user's account from our system, including all stored result-data. Transaction history will be kept until last bill is paid.
 
-`DELETE /users/{username}`
+`DELETE /users/{userid}`
 
 **Parameters**
 
@@ -161,6 +164,7 @@ This call will remove the given user's account from our system, including all st
   "user" : {
     "username" : "$new_username",
     "email": "$new_email",
+    "userid" : "$user_id",
     "created_at" : "$creation_time"
   } 
 }
@@ -191,7 +195,10 @@ This is used to get a temp access token that authorizes and validates the given 
 ```json
 {
   "code" : 200,
-  "username" : "$username",
+  "user" : {
+    "email" : "$user_email",
+    "userid" : "$user_id",
+  },  
   "token" : "$token_str",
  }
  ```
@@ -227,10 +234,10 @@ start_page  | _int_      | Only valid when used with `pages`, tells us the start
 ```json
 {
   "code" : 200,
-  "username" : "$username",
+  "userid" : "$user_id",
   "transactions" : [
     {
-      "id" : "$trans_id1",
+      "trans_id" : "$trans_id1",
       "command_url" : "$command_url1",
       "data_url" : "$data_url1",
       "results_url" : "api.praxyk.com/results/$trans_id1",
@@ -265,7 +272,7 @@ After making a request to a Praxyk service, the user is returned a transaction I
   "username" : "$username",
   "transaction" :
     {
-      "id" : "$trans_id",
+      "trans_id" : "$trans_id",
       "command_url" : "$command_url",
       "data_url" : "$data_url",
       "results_url" : "api.praxyk.com/results/$trans_id",
@@ -298,7 +305,7 @@ There are times when a user might want to change an active transaction, to cance
   "username" : "$username",
   "transaction" :
     {
-      "id" : "$trans_id",
+      "trans_id" : "$trans_id",
       "command_url" : "$command_url",
       "data_url" : "$data_url",
       "results_url" : "api.praxyk.com/results/$trans_id",
