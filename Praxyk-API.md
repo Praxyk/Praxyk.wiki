@@ -6,6 +6,29 @@ The API is our contract with all users of Praxyk services that defines exactly h
  * Interact with our internal models. This mostly involved giving the users an interface to upload information to our servers to be analyzed.
  * Receive the results of their prediction requests. 
 
+#### Note About Pagination
+Many routes that can return large batches of information to the user are paginated by default. This means that querying these routes will return a limited amount of data, along with a link to the next block of data. For example, calling a paginated-route with no page-related arguments will cause us to return page 0 with a default size of 100 values.
+
+```sh
+GET api.praxyk.com/results/12345/
+``` 
+
+returns
+
+```python
+{
+ "code" : 200,
+ "items" : ["$item1", "...", "$item100"],
+ "next" : "api.praxyk.com/results/12345/?page=1"
+}
+```
+
+Every paginated route can takes the following arguments 
+ * `page_size` - Page-size tells us how many items to put on each page. The default is 100.
+ * `page=X` - This tells us to return a single page, given by X, of size `page_size`.
+ * `pages=X` - This tells us to return a X pages, starting from 0.
+ * `start_page=X&pages=Y` - This tells us a starting page, and how many pages you want to grab from that start.
+
 
 #### API Routes
 
@@ -172,6 +195,37 @@ This is used to get a temp access token that authorizes and validates the given 
 
 ___
 ___
+
+### Transactions
+`api.praxyk.com/transactions/` is the portal for all specific transaction information. Transactions are records that are generated for every service request that a user makes through our API. For instance, a user making a request to `api.praxyk.com/pod/bayes_spam/` with 100 email-bodies as data, a single transaction record is generated. The user is given the ID of this transaction as a return to making the call to the `/pod/` service, and they can use this ID to obtain information on the status of their request.
+
+
+___
+
+#### Get All User Transactions
+This route can be used to access a user's entire history of transactions. Users must be authorized with an auth token to perform this request, and they can only access their own transaction history.
+
+
+`GET /transactions/`
+
+**Parameters**
+
+ Name       | Type       | Description                                   | Optional
+----------- | ---------- | --------------------------------------------- | ------------------
+   token    | _string_   | Users temporary access token.                 | No
+   page     | _int_      | The 'page' of transactions you want returned. | Yes (defaults to 0)
+
+ 
+**RESPONSE**
+```json
+{
+  "code" : 200,
+  "username" : "$username",
+  "token" : "$token_str",
+ }
+ ```
+
+
 
 
 ### POD
