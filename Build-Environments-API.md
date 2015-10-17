@@ -10,6 +10,7 @@ sudo apt-get update
 sudo apt-get install python-pip mysql-client python-sqlalchemy 
 sudo pip install flask flask-security flask-httpauth flask-restful
 sudo pip install flask-bcrypt
+sudo pip install Flask-JWT
 ```
 
 #### Setup
