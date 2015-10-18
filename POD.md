@@ -20,7 +20,7 @@ img_vec.push_back("img1.jpg")
 img_vec.push_back("img2.jpg")
 img_vec.push_back("img3.jpg")
 img_vec.push_back("img4.jpg")
-img_strings = praxyk.get_string_from_images(img_vec)
+img_strings = praxyk.get_strings_from_images(img_vec)
 ```
 
 Note that this function takes in a praxyk.string_vector() and not a standard Python list.
