@@ -7,6 +7,7 @@ On a fresh Ubuntu 14.04 x64 instance, use the following install script to setup 
 
 ```sh
 sudo apt-get update
+sudo apt-get install git build-essential python-pip vim tmux
 sudo apt-get install python-pip mysql-client python-sqlalchemy python-m2crypto
 sudo pip install flask flask-security flask-httpauth flask-restful
 sudo pip install flask-bcrypt
@@ -32,3 +33,13 @@ cd praxyk/api/
 ```
 
 The above command launches the app on `localhost`, to expose the API to the external world simply don't give the `--local` flag.
+
+#### Update Server Code
+On the Praxyk API server, if you want to pull the newest code you can run the `~/update_api_server` script (it's already on the server). The script is given below : 
+
+```sh
+#!/usr/bin/bash
+mv ~/praxyk-api ~/praxyk-api-bak
+git clone -b api https://github.com/jhallard/praxyk ~/praxyk-api
+cd ~/praxyk-api/api
+```
