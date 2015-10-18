@@ -15,7 +15,12 @@ cd tesseract
 sudo make install
 cd ..
 git clone https://github.com/tesseract-ocr/tessdata
-sudo cp -r tessdata/* /usr/share/tesseract-ocr/tessdata
+sudo cp -r tessdata/* /usr/local/share/tessdata
+git clone https://github.com/mlpack/mlpack.git -b mlpack-1.0.12
+mkdir mlpack/build
+cd mlpack/build
+cmake ..
+sudo make install
 ```
 TODO: adding custom Tesseract training data
 
