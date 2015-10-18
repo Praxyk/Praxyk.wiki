@@ -28,7 +28,7 @@ git clone -b api https://github.com/jhallard/praxyk
 Go into the `api` directory, and launch the Flask app.
 ```sh
 cd praxyk/api/
-./api_server.py --local ~/.praxyk/config/config ~/.praxyk/dbconfig/config
+./api_server.py --local
 > Running on 127.0.0.1:5000
 ```
 
