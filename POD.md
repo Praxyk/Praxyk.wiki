@@ -9,7 +9,21 @@ import praxyk
 img_string = praxyk.get_string_from_image("img.jpg")
 ```
 
-A Python RuntimeError will be thrown if the file does not exist.
+A Python RuntimeError will be thrown if the file does not exist or if the underlying libraries do not recognize the file as an image.
+
+A multi-threaded version of this function exists as well and can be used as follows.
+
+```
+import praxyk
+img_vec = praxyk.string_vector()
+img_vec.push_back("img1.jpg")
+img_vec.push_back("img2.jpg")
+img_vec.push_back("img3.jpg")
+img_vec.push_back("img4.jpg")
+img_strings = praxyk.get_string_from_images(img_vec)
+```
+
+Note that this function takes in a praxyk.string_vector() and not a standard Python list.
 
 ## Spam Detection
 
