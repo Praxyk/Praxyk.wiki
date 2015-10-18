@@ -7,7 +7,7 @@ On a fresh Ubuntu 14.04 x64 instance, use the following install script to setup 
 
 ```sh
 sudo apt-get update
-sudo apt-get install python-pip mysql-client python-sqlalchemy 
+sudo apt-get install python-pip mysql-client python-sqlalchemy python-m2crypto
 sudo pip install flask flask-security flask-httpauth flask-restful
 sudo pip install flask-bcrypt
 sudo pip install Flask-JWT
