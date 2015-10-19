@@ -7,6 +7,7 @@
  * [API Server Config](https://github.com/jhallard/Praxyk/wiki/Build-Environments-API)
  * [Pod Container Config](https://github.com/jhallard/Praxyk/wiki/Build-Environments-PODConfig)
  * [TLP Container Config](https://github.com/jhallard/Praxyk/wiki/Build-Environments-TLPConfig)
+ * [DB Server Config](https://github.com/jhallard/Praxyk/wiki/Build-Environments-DB)
 
 [POD](https://github.com/jhallard/Praxyk/wiki/POD)
 
