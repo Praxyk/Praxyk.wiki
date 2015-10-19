@@ -316,14 +316,58 @@ There are times when a user might want to change an active transaction, to cance
  ```
 
 
-
+___
+___
 
 ### POD
 `api.praxyk.com/pod/` is the high-level route for all Prediction on Demand services. This route is used to pass data that needs analysis to specific POD models, the actual predictions made on the data that is passed in available through the `/results/{transaction_id}` route, where `transaction_id` is an ID that uniquely identifies your request through the Praxyk API. 
 
+As of right now, no actual requests are made through `/pod/`, only through it's sub-routes which are shown below.
 
 
+___
+___
 
+### POD-OCR
+Optical character recognition (OCR) is one of the first services to be offered through the Praxyk API, and it allows user's to extract strings of text present in a given image file. 
+
+
+___
+
+#### Make a New POD-OCR Request
+
+This route is used to instantiate a new request to the POD Ocular Character Recognition service. It takes an authorization token from the user and a list of image-files. The images can be any one of png, tif/tiff, jpg, bmp. You will receive in return a list of items describing the transaction, including a transaction ID that you can use to track the progress of and access the results of your request.
+The names of the files you upload are important, they will be used to index the results that are returned to you.
+
+`POST /pod/ocr/`
+
+**Parameters**
+
+ Name       | Type       | Description                                   | Optional
+----------- | ---------- | --------------------------------------------- | ------------------
+   token    | _string_   | Users temporary access token.                 | No
+   files    | _list_     | List of valid image file to perform recognition on. | No
+
+
+ 
+**RESPONSE**
+```json
+{
+  "code" : 200,
+  "username" : "$username",
+  "transaction" :
+    {
+      "trans_id" : "$trans_id",
+      "command_url" : "$command_url",
+      "data_url" : "$data_url",
+      "results_url" : "api.praxyk.com/results/$trans_id",
+      "status"   : "canceled",
+      "created_at" : "$created_at"
+    }
+}
+ ```
+
+___
 ##### Query Results
 `api.praxyk.com/results/`
 
