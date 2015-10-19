@@ -253,7 +253,7 @@ start_page  | _int_      | Only valid when used with `pages`, tells us the start
       "data_url" : "$data_url1",
       "results_url" : "api.praxyk.com/results/$trans_id1",
       "status"   : "$status1",
-      "created_at" : "$created_at1"
+      "created_at" : "$created_at1",
       "uploads_total" : "$num_files_uploaded1",
       "uploads_success" : "$num_uploads_success1",
       "uploads_failed" : "$num_uploads_failed1",
@@ -292,7 +292,7 @@ After making a request to a Praxyk service, the user is returned a transaction I
       "data_url" : "$data_url",
       "results_url" : "api.praxyk.com/results/$trans_id",
       "status"   : "$status",
-      "created_at" : "$created_at"
+      "created_at" : "$created_at",
       "uploads_total" : "$num_files_uploaded",
       "uploads_success" : "$num_uploads_success",
       "uploads_failed" : "$num_uploads_failed",
@@ -328,7 +328,7 @@ There are times when a user might want to change an active transaction, to cance
       "data_url" : "$data_url",
       "results_url" : "api.praxyk.com/results/$trans_id",
       "status"   : "$status",
-      "created_at" : "$created_at"
+      "created_at" : "$created_at",
       "uploads_total" : "$num_files_uploaded",
       "uploads_success" : "$num_uploads_success",
       "uploads_failed" : "$num_uploads_failed",
@@ -383,7 +383,7 @@ The names of the files you upload are important, they will be used to index the 
       "data_url" : "$data_url",
       "results_url" : "api.praxyk.com/results/$trans_id",
       "status"   : "$status",
-      "created_at" : "$created_at"
+      "created_at" : "$created_at",
       "uploads_total" : "$num_files_uploaded",
       "uploads_success" : "$num_uploads_success",
       "uploads_failed" : "$num_uploads_failed",
