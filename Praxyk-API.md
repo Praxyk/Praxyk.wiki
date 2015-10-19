@@ -76,10 +76,11 @@ Add a new user to the system. Only users with root priviledges can add users to 
 
 **Parameters**
 
- Name       | Type       | Description                         | Optional
------------ | ---------- | ----------------------------------- | ------------------
-   email    | _string_   | The email associated with the user  | No
-   password | _string_   | Password for the new user           | No
+ Name       | Type       | Description                            | Optional
+----------- | ---------- | -------------------------------------- | ------------------
+   email    | _string_   | The email associated with the user     | No
+   name     | _string_   | The full name of the user (one string).| No
+   password | _string_   | Password for the new user              | No
  
 **RESPONSE**
 ```json
@@ -88,6 +89,9 @@ Add a new user to the system. Only users with root priviledges can add users to 
   "user" : {
     "email": "$new_email",
     "userid" : "$user_id",
+    "name" : "$user_name",
+    "uri" : "api.praxyk.com/users/$user_id",
+    "transactions_url" : "api.praxyk.com/transactions/?user_id=$user_id",
     "created_at" : "$creation_time"
   } 
 }
@@ -109,11 +113,14 @@ To update an existing user, perform the action below. This action must be authen
 **RESPONSE**
 ```json
 {
- "code" : 200,
+  "code" : 200,
   "user" : {
-    "username" : "$new_username",
+    "email": "$new_email",
     "userid" : "$user_id",
-    "email": "$new_email"
+    "name" : "$user_name",
+    "uri" : "api.praxyk.com/users/$user_id",
+    "transactions_url" : "api.praxyk.com/transactions/?user_id=$user_id",
+    "created_at" : "$creation_time"
   } 
  }
  ```
@@ -135,12 +142,13 @@ This returns information on a user, their transactions, and results. Note that t
 {
   "code" : 200,
   "user" : {
-     "username" : "$username",
-     "email": "$user_email",
-     "created_at" : "$creation_time",
-     "userid" : "$user_id",
-     "transactions" : "api.praxyk.com/transactions/"
-   }
+    "email": "$new_email",
+    "userid" : "$user_id",
+    "name" : "$user_name",
+    "uri" : "api.praxyk.com/users/$user_id",
+    "transactions_url" : "api.praxyk.com/transactions/?user_id=$user_id",
+    "created_at" : "$creation_time"
+  } 
  }
  ```
 
@@ -162,11 +170,13 @@ This call will remove the given user's account from our system, including all st
 {
   "code" : 200,
   "user" : {
-    "username" : "$new_username",
     "email": "$new_email",
     "userid" : "$user_id",
+    "name" : "$user_name",
+    "uri" : "api.praxyk.com/users/$user_id",
+    "transactions_url" : "api.praxyk.com/transactions/?user_id=$user_id",
     "created_at" : "$creation_time"
-  } 
+  }  
 }
  ```
 ___
