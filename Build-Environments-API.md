@@ -15,6 +15,7 @@ sudo pip install Flask-JWT
 sudo pip install flask-user
 sudo pip install Flask-Login==0.2.11 # super hacky, later versions break compat. with flask-security
                                      # by changing some methods to members.
+sudo pip install flask-cors
 ```
 
 #### Setup
