@@ -217,7 +217,8 @@ ___
 ___
 
 ### Transactions
-`api.praxyk.com/transactions/` is the portal for all specific transaction information. Transactions are records that are generated for every service request that a user makes through our API. For instance, a user making a request to `api.praxyk.com/pod/bayes_spam/` with 100 email-bodies as data, a single transaction record is generated. The user is given the ID of this transaction as a return to making the call to the `/pod/` service, and they can use this ID to obtain information on the status of their request.
+`api.praxyk.com/transactions/` is the portal for all specific transaction information. Transactions are records that are generated for every service request that a user makes through our API. For instance, if a user makes a request to `api.praxyk.com/pod/bayes_spam/` with 100 email-bodies as data, a single transaction record is generated to group together those 100 inputs and their corresponding outputs.
+The user is given the ID of this transaction as a return to making the call to the `/pod/` service, and they can use this ID to obtain information on the status of their request by using the routes described in this section.
 
 
 ___
@@ -257,7 +258,7 @@ start_page  | _int_      | Only valid when used with `pages`, tells us the start
       "uploads_total" : "$num_files_uploaded1",
       "uploads_success" : "$num_uploads_success1",
       "uploads_failed" : "$num_uploads_failed1",
-      "size_total_MB" : "$total_files_size_MB"
+      "size_total_KB" : "$total_files_size_KB"
     },
     {"..." : "..."},
     {"..." : "..."}
@@ -268,7 +269,7 @@ start_page  | _int_      | Only valid when used with `pages`, tells us the start
 ___
 
 #### Get a Single Transaction
-After making a request to a Praxyk service, the user is returned a transaction ID. They can use that ID to call a route under this category, which will return the specifics of that instance.
+After making a request to a Praxyk service, the user is returned a transaction ID. They can use that ID to call a route under this category, which will return the specifics of that instance. The transaction object returned includes information on the number of files in the request and the total size of those files, which will count towards user data-ingress charges.
 
 
 `GET /transactions/`
@@ -296,7 +297,7 @@ After making a request to a Praxyk service, the user is returned a transaction I
       "uploads_total" : "$num_files_uploaded",
       "uploads_success" : "$num_uploads_success",
       "uploads_failed" : "$num_uploads_failed",
-      "size_total_MB" : "$total_files_size_MB"
+      "size_total_KB" : "$total_files_size_KB"
     }
 }
  ```
