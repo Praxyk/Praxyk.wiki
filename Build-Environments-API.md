@@ -12,7 +12,7 @@ sudo apt-get install python-pip mysql-client python-sqlalchemy python-m2crypto
 sudo pip install flask flask-security flask-httpauth flask-restful
 sudo pip install flask-bcrypt
 sudo pip install Flask-JWT
-sudo pip install flask-user
+sudo pip install flask-user flask-rq
 sudo pip install Flask-Login==0.2.11 # super hacky, later versions break compat. with flask-security
                                      # by changing some methods to members.
 sudo pip install flask-cors
