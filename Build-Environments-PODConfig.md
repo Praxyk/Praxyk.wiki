@@ -2,7 +2,7 @@
 
 Prediction on Demand is a service that has actively running ML models encapsulated in linux containers. This environments can handle many different containers at once and must manage getting data from the master-server into the right container and then out the same path.
 
-**Build Script as of 10/4/2015**
+**Build Script as of 10/19/2015**
 
 This will install the necessary Tesseract library and other dependencies on an Ubuntu 14.04 VM.
 
