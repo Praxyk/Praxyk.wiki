@@ -388,7 +388,7 @@ The names of the files you upload are important, they will be used to index the 
       "uploads_total" : "$num_files_uploaded",
       "uploads_success" : "$num_uploads_success",
       "uploads_failed" : "$num_uploads_failed",
-      "size_total_MB" : "$total_files_size_MB"
+      "size_total_KB" : "$total_files_size_KB"
     }
 }
  ```
