@@ -1,4 +1,4 @@
-### API-Server Confighttps://github.com/jhallard/Praxyk/wiki/Build-Environments-API/_edit#
+### API-Server Config#
 
 The Praxyk API is hosted on a single main server as a Flask application. All requests to `api.praxyk.com` will be forwarded to this server to be handled.
 
