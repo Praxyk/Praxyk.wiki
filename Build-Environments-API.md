@@ -1,4 +1,4 @@
-### API-Server Config
+### API-Server Confighttps://github.com/jhallard/Praxyk/wiki/Build-Environments-API/_edit#
 
 The Praxyk API is hosted on a single main server as a Flask application. All requests to `api.praxyk.com` will be forwarded to this server to be handled.
 
@@ -16,6 +16,7 @@ sudo pip install flask-user
 sudo pip install Flask-Login==0.2.11 # super hacky, later versions break compat. with flask-security
                                      # by changing some methods to members.
 sudo pip install flask-cors
+sudo apt-get install redis-server redis-tools
 ```
 
 #### Setup
