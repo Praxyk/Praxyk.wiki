@@ -224,7 +224,7 @@ The user is given the ID of this transaction as a return to making the call to t
 ___
 
 #### Get All User Transactions
-This route can be used to access a user's entire history of transactions. Users must be authorized with an auth token to perform this request, and they can only access their own transaction history.
+This route can be used to access a user's entire history of transactions. Users must be authorized with an auth token to perform this request, and they can only access their own transaction history. The `user_id` field is required and for regular users must match the user who owns the token that is given with the request, administrators can request the transaction history of any or all users.
 
 
 `GET /transactions/`
@@ -234,6 +234,7 @@ This route can be used to access a user's entire history of transactions. Users 
  Name       | Type       | Description                                   | Optional
 ----------- | ---------- | --------------------------------------------- | ------------------
    token    | _string_   | Users temporary access token.                 | No
+   user_id  | _string_   | ID of the user whose data you're requesting.  | No
  pagination | _bool_     | If false, all results are dumped to the user. | Yes (defaults to false)
    page     | _int_      | The 'page' of transactions you want returned. | Yes (defaults to 0)
    pages    | _int_      | The number of pages to be returned (from `start_page` if provided or 0 if not) | Yes (defaults to 0)
@@ -333,7 +334,7 @@ There are times when a user might want to change an active transaction, to cance
       "uploads_total" : "$num_files_uploaded",
       "uploads_success" : "$num_uploads_success",
       "uploads_failed" : "$num_uploads_failed",
-      "size_total_MB" : "$total_files_size_MB"
+      "size_total_KB" : "$total_files_size_MB"
     }
 }
  ```
