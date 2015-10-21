@@ -2,6 +2,8 @@
 
 [API Documentation](https://github.com/jhallard/Praxyk/wiki/Praxyk-API)
 
+[API Clients](https://github.com/jhallard/Praxyk/wiki/Praxyk-API-Clients)
+
 [Build and Config](https://github.com/jhallard/Praxyk/wiki/Build-Environments)
  * [Master Server Config](https://github.com/jhallard/Praxyk/wiki/Build-Environments-Master)
  * [API Server Config](https://github.com/jhallard/Praxyk/wiki/Build-Environments-API)
