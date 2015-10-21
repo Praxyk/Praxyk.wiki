@@ -13,4 +13,4 @@ This project has many different environments, and some of them need special conf
  * [Master Server](https://github.com/jhallard/Praxyk/wiki/Build-Environments/MasterConfig)
  * [POD Linux Containers](https://github.com/jhallard/Praxyk/wiki/Build-Environments/PODConfig)
  * [TLP Linux Containers](https://github.com/jhallard/Praxyk/wiki/Build-Environments/TLPConfig)
- * [DB hosting servers](https://github.com/jhallard/Praxyk/wiki/Build-Environments/DBConfig)
+ * [DB hosting servers](https://github.com/jhallard/Praxyk/wiki/Build-Environments-DB)
