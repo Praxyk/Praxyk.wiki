@@ -279,9 +279,14 @@ This is used to get a temp access token that authorizes and validates the given 
 {
   "code" : 200,
   "user" : {
-    "email" : "$user_email",
+    "email": "$new_email",
     "userid" : "$user_id",
-  },  
+    "name" : "$user_name",
+    "active" : "$account_confirmed",
+    "uri" : "api.praxyk.com/users/$user_id",
+    "transactions_url" : "api.praxyk.com/transactions/?user_id=$user_id",
+    "created_at" : "$creation_time"
+  }, 
   "token" : "$token_str",
  }
  ```
@@ -322,7 +327,7 @@ If `pagination=True` (default action)
 {
   "code" : 200,
   "userid" : "$user_id",
-  "next_page" : "ap.praxyk.com/v1/transactions/?user_id=$user_id&page=$page_number+1",
+  "next_page" : "http://api.praxyk.com/v1/transactions/?user_id=$user_id&page=$page_number+1",
   "page" : {
     "page_number" : "$page_number",
     "transactions" : [
@@ -342,7 +347,7 @@ If `pagination=True` (default action)
         "uploads_success" : "$num_uploads_success1",
         "uploads_failed" : "$num_uploads_failed1",
         "size_total_KB" : "$total_files_size_KB1",
-        "uri" : "api.praxyk.com/transactions/$trans_id1",
+        "uri" : "http://api.praxyk.com/transactions/$trans_id1",
       },
       {"..." : "..."},
       {"..." : "..."}
@@ -527,3 +532,111 @@ ___
 ___
 
 ### Results
+The transactions route just defines meta-data about a request made to a specific Praxyk service and model. In order to receive the fruits of your request to Praxyk services, you must query the `/results/` route of our API. This route allows you to get the results for each item that you uploaded for analysis via any of services and models.
+
+___
+
+#### Get Results for a Single Transaction
+After making a request to a Praxyk service, you will have received a transaction ID. If you don't have this transaction ID, you can recover it by querying the `/transactions/?user_id=X` route. See the transactions sections of this document for more information.
+
+You can recover the results of your requests by querying this route with a specific transaction ID. This will return a paginated structure of results, where each result includes it's upload identifier (file-name for instance), the output from the machine learning model for input, and other meta-data.
+
+Since each model returns a different format of prediction, the predictions returned from each model are in their own dictionary under `result['prediction']`. Based on the model and service types of the transaction (OCR, spam-recognition, etc.), you can figure out how to get the relevant data out of the prediction dictionary. The data returned in the prediction dictionary for each specific service is in the next section of this spec.
+
+
+`GET /result/{transaction_id}`
+
+**Parameters**
+
+ Name       | Type       | Description                                   | Optional
+----------- | ---------- | --------------------------------------------- | ------------------
+   token    | _string_   | Users temporary access token.                 | No
+ pagination | _bool_     | If false, all results are dumped to the user. | Yes (defaults to false)
+   page     | _int_      | The 'page' of transactions you want returned. | Yes (defaults to 0)
+page_size   | _int_      | The number of results on each page returned.  | Yes (defaults to 100)
+
+**RESPONSE**
+
+If `pagination=True` (default action)
+```json
+{
+  "code" : 200,
+  "next_page" : "http://api.praxyk.com/v1/results/{transaction_id}?page=$page_number+1",
+  "page" : {
+    "page_number" : "$page_number",
+    "results" : [
+      {
+        "created_at": "2015-10-22 19:53:08", 
+        "finished_at": "2015-10-22 19:53:14", 
+        "item_name": "beach.png", 
+        "item_number": 3, 
+        "prediction": {
+            "prediction_key1" : "prediction_val1", 
+            "prediction_key2" : "prediction_val2", 
+            "..."  : "..."
+        }
+        "size_KB": "$result_size", 
+        "status": "$result_status", 
+        "uri": "http://api.praxyk.com/v1/results/{transaction_id}?page_size=1&page={$item_number}"
+      }, 
+      {"..." : "..."},
+      {"..." : "..."}
+    ] 
+  },
+  "transaction" :
+    {
+      "trans_id" : "$trans_id",
+      "user_id" : "$user_id",
+      "command_url" : "$command_url",
+      "data_url" : "$data_url",
+      "results_url" : "api.praxyk.com/results/$trans_id",
+      "user_url"  : "api.praxyk.com/users/$user_id",
+      "status"   : "$status",
+      "service"  : "$praxyk_service1",
+      "model" : "$praxyk_model1",
+      "created_at" : "$created_at",
+      "finished_at" : "$finished_at",
+      "uploads_total" : "$num_files_uploaded",
+      "uploads_success" : "$num_uploads_success",
+      "uploads_failed" : "$num_uploads_failed",
+      "size_total_KB" : "$total_files_size_KB",
+      "uri" : "api.praxyk.com/transactions/$trans_id",
+    }
+}
+ ```
+
+**RESPONSE**
+
+If `pagination=False`
+```json
+{
+  "code" : 200,
+  "userid" : "$user_id",
+  "transactions" : [
+    {
+      "trans_id" : "$trans_id1",
+      "user_id" : "$user_id1",
+      "command_url" : "$command_url1",
+      "data_url" : "$data_url1",
+      "results_url" : "api.praxyk.com/results/$trans_id1",
+      "user_url"  : "api.praxyk.com/users/$user_id1",
+      "status"   : "$status1",
+      "service"  : "$praxyk_service1",
+      "model" : "$praxyk_model1",
+      "created_at" : "$created_at1",
+      "finished_at" : "$finished_at1",
+      "uploads_total" : "$num_files_uploaded1",
+      "uploads_success" : "$num_uploads_success1",
+      "uploads_failed" : "$num_uploads_failed1",
+      "size_total_KB" : "$total_files_size_KB1",
+      "uri" : "api.praxyk.com/transactions/$trans_id1",
+    },
+    {"..." : "..."},
+    {"..." : "..."}
+  ] 
+}
+ ```
+ 
+
+
+___
