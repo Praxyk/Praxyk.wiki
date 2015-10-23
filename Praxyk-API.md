@@ -10,7 +10,7 @@ At a high level, the API needs to allow users to do a few things.
 
 As of right now, `Praxyk API v.0.1` is live at `api.praxyk.com:5000`. This is not an official release and hence is subject to change, when we reach the official `v.1` release, the `api.praxyk.com/v1/` route will have it's features and structures frozen, guaranteeing a consistent interface to users.
 
-#### Note About Pagination
+#### Notes About Pagination
 Many routes that can return large batches of information to the user are paginated by default. This means that querying these routes will return a limited amount of data, along with a link to the next block of data. For example, calling a paginated-route with no page-related arguments will cause us to return page 0 with a default size of 100 values.
 
 ```sh
@@ -22,9 +22,10 @@ returns
 ```python
 {
  "code" : 200,
- "pages" : {
+ "page" : {
     "page_number" : 1,
     "results" : ["$item1", "...", "$item100"],
+ }
  "next_page" : "api.praxyk.com/results/12345/?page=2"
 }
 ```
