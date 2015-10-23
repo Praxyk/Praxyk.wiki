@@ -669,7 +669,7 @@ Below is a single request dictionary that corresponds to a POD-OCR transaction, 
    "created_at": "2015-10-22 19:53:08", 
    "finished_at": "2015-10-22 19:53:14", 
    "item_name": "$image_name", 
-   "item_number": $item_number, 
+   "item_number": "$item_number", 
    "prediction": {
        "result_string" : "$ocr_prediction_string"
    },
