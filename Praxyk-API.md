@@ -297,7 +297,7 @@ The user is given the ID of this transaction as a return to making the call to t
 ___
 
 #### Get All User Transactions
-This route can be used to access a user's entire history of transactions. Users must be authorized with an auth token to perform this request, and they can only access their own transaction history. The `user_id` field is required and for regular users must match the user who owns the token that is given with the request, administrators can request the transaction history of any or all users.
+This route can be used to access a user's entire history of transactions. Users must be authorized with an auth token to perform this request, and they can only access their own transaction history. The `user_id` field is required and for regular users must match the user who owns the token that is given with the request, administrators can request the transaction history of any or all users. Transactions follow the paginated result template defined at the top of this spec.
 
 
 `GET /transactions/`
@@ -307,13 +307,14 @@ This route can be used to access a user's entire history of transactions. Users 
  Name       | Type       | Description                                   | Optional
 ----------- | ---------- | --------------------------------------------- | ------------------
    token    | _string_   | Users temporary access token.                 | No
-   user_id  | _string_   | ID of the user whose data you're requesting.  | No
+   user_id  | _string_   | ID of the user whose data you're requesting.  | Yes (required for regular-users)
  pagination | _bool_     | If false, all results are dumped to the user. | Yes (defaults to false)
    page     | _int_      | The 'page' of transactions you want returned. | Yes (defaults to 0)
 page_size   | _int_      | The number of results on each page returned.  | Yes (defaults to 100)
 
  
 **RESPONSE**
+If `pagination=False`
 ```json
 {
   "code" : 200,
@@ -325,12 +326,45 @@ page_size   | _int_      | The number of results on each page returned.  | Yes (
       "command_url" : "$command_url1",
       "data_url" : "$data_url1",
       "results_url" : "api.praxyk.com/results/$trans_id1",
+      "user_url"  : "api.praxyk.com/users/$user_id1"
       "status"   : "$status1",
       "created_at" : "$created_at1",
+      "finished_at" : "$finished_at1",
       "uploads_total" : "$num_files_uploaded1",
       "uploads_success" : "$num_uploads_success1",
       "uploads_failed" : "$num_uploads_failed1",
-      "size_total_KB" : "$total_files_size_KB"
+      "size_total_KB" : "$total_files_size_KB1",
+      "uri" : "api.praxyk.com/transactions/$trans_id1",
+    },
+    {"..." : "..."},
+    {"..." : "..."}
+  ] 
+}
+ ```
+
+If `pagination=True` (default action)
+```json
+{
+  "code" : 200,
+  "userid" : "$user_id",
+  "next_page" : "ap.praxyk.com/v1/transactions/?user_id=$user_id&page=$page_number+1",
+  "page" : {
+    "page_number" : "$page_number",
+    {
+      "trans_id" : "$trans_id1",
+      "user_id" : "$user_id1",
+      "command_url" : "$command_url1",
+      "data_url" : "$data_url1",
+      "results_url" : "api.praxyk.com/results/$trans_id1",
+      "user_url"  : "api.praxyk.com/users/$user_id1"
+      "status"   : "$status1",
+      "created_at" : "$created_at1",
+      "finished_at" : "$finished_at1",
+      "uploads_total" : "$num_files_uploaded1",
+      "uploads_success" : "$num_uploads_success1",
+      "uploads_failed" : "$num_uploads_failed1",
+      "size_total_KB" : "$total_files_size_KB1",
+      "uri" : "api.praxyk.com/transactions/$trans_id1",
     },
     {"..." : "..."},
     {"..." : "..."}
@@ -364,13 +398,16 @@ After making a request to a Praxyk service, the user is returned a transaction I
       "command_url" : "$command_url",
       "data_url" : "$data_url",
       "results_url" : "api.praxyk.com/results/$trans_id",
+      "user_url"  : "api.praxyk.com/users/$user_id"
       "status"   : "$status",
       "created_at" : "$created_at",
+      "finished_at" : "$finished_at",
       "uploads_total" : "$num_files_uploaded",
       "uploads_success" : "$num_uploads_success",
       "uploads_failed" : "$num_uploads_failed",
-      "size_total_KB" : "$total_files_size_KB"
-    }
+      "size_total_KB" : "$total_files_size_KB",
+      "uri" : "api.praxyk.com/transactions/$trans_id",
+    },
 }
  ```
 
