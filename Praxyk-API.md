@@ -482,15 +482,14 @@ ___
 ___
 
 ### POD-OCR
-Optical character recognition (OCR) is one of the first services to be offered through the Praxyk API, and it allows user's to extract strings of text present in a given image file. 
+Optical character recognition (OCR) is one of the first services to be offered through the Praxyk API, and it allows users to extract strings of text that present in a submitted image file. 
 
 
 ___
 
 #### Make a New POD-OCR Request
 
-This route is used to instantiate a new request to the POD Ocular Character Recognition service. It takes an authorization token from the user and a list of image-files. The images can be any one of png, tif/tiff, jpg, bmp. You will receive in return a list of items describing the transaction, including a transaction ID that you can use to track the progress of and access the results of your request.
-The names of the files you upload are important, they will be used to index the results that are returned to you.
+This route is used to instantiate a new request to the POD Ocular Character Recognition service. It takes an authorization token from the user and a list of image-files. The images can be any one of png, tif, tiff, jpg, bmp. You will receive in return a group of meta-data describing the transaction, including a transaction ID that you can use to track the progress of and access the results of your request.
 
 `POST /pod/ocr/`
 
