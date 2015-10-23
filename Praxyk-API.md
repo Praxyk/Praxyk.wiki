@@ -299,6 +299,8 @@ ___
 #### Get All User Transactions
 This route can be used to access a user's entire history of transactions. Users must be authorized with an auth token to perform this request, and they can only access their own transaction history. The `user_id` field is required and for regular users must match the user who owns the token that is given with the request, administrators can request the transaction history of any or all users. Transactions follow the paginated result template defined at the top of this spec.
 
+Some notes about return values - `command_url` is the url that the transaction was generated from. For instance, if a user makes a request to the OCR model of the POD service of API v1, the `command_url` would be `/v1/pod/ocr/`. For the same request, the `service` value would be `pod`, and the `model` value would be `ocr`. 
+
 
 `GET /transactions/`
 
@@ -332,6 +334,8 @@ If `pagination=True` (default action)
         "results_url" : "api.praxyk.com/results/$trans_id1",
         "user_url"  : "api.praxyk.com/users/$user_id1",
         "status"   : "$status1",
+        "service"  : "$praxyk_service1",
+        "model" : "$praxyk_model1",
         "created_at" : "$created_at1",
         "finished_at" : "$finished_at1",
         "uploads_total" : "$num_files_uploaded1",
@@ -363,6 +367,8 @@ If `pagination=False`
       "results_url" : "api.praxyk.com/results/$trans_id1",
       "user_url"  : "api.praxyk.com/users/$user_id1",
       "status"   : "$status1",
+      "service"  : "$praxyk_service1",
+      "model" : "$praxyk_model1",
       "created_at" : "$created_at1",
       "finished_at" : "$finished_at1",
       "uploads_total" : "$num_files_uploaded1",
@@ -405,6 +411,8 @@ After making a request to a Praxyk service, the user is returned a transaction I
       "results_url" : "api.praxyk.com/results/$trans_id",
       "user_url"  : "api.praxyk.com/users/$user_id",
       "status"   : "$status",
+      "service"  : "$praxyk_service1",
+      "model" : "$praxyk_model1",
       "created_at" : "$created_at",
       "finished_at" : "$finished_at",
       "uploads_total" : "$num_files_uploaded",
@@ -412,7 +420,7 @@ After making a request to a Praxyk service, the user is returned a transaction I
       "uploads_failed" : "$num_uploads_failed",
       "size_total_KB" : "$total_files_size_KB",
       "uri" : "api.praxyk.com/transactions/$trans_id",
-    },
+    }
 }
  ```
 
@@ -443,6 +451,8 @@ There are times when a user might want to change an active transaction, to cance
       "data_url" : "$data_url",
       "results_url" : "api.praxyk.com/results/$trans_id",
       "status"   : "$status",
+      "service"  : "$praxyk_service1",
+      "model" : "$praxyk_model1",
       "created_at" : "$created_at",
       "uploads_total" : "$num_files_uploaded",
       "uploads_success" : "$num_uploads_success",
@@ -494,48 +504,26 @@ The names of the files you upload are important, they will be used to index the 
   "transaction" :
     {
       "trans_id" : "$trans_id",
+      "user_id" : "$user_id",
       "command_url" : "$command_url",
       "data_url" : "$data_url",
       "results_url" : "api.praxyk.com/results/$trans_id",
+      "user_url"  : "api.praxyk.com/users/$user_id",
       "status"   : "$status",
+      "service"  : "$praxyk_service1",
+      "model" : "$praxyk_model1",
       "created_at" : "$created_at",
+      "finished_at" : "$finished_at",
       "uploads_total" : "$num_files_uploaded",
       "uploads_success" : "$num_uploads_success",
       "uploads_failed" : "$num_uploads_failed",
-      "size_total_KB" : "$total_files_size_KB"
+      "size_total_KB" : "$total_files_size_KB",
+      "uri" : "api.praxyk.com/transactions/$trans_id",
     }
 }
  ```
 
 ___
-##### Query Results
-`api.praxyk.com/results/`
+___
 
-Users with a valid auth token can make `GET` requests to the results page, where a list of jobs will be displayed with the request and result (if the job is finished). If the user has enabled push notifications, in-progress jobs will be updated by the server. Otherwise, the user will need to refresh the page to refresh the data.
-
-A `GET` request to `/results/` will receive the response:
-
-```
-{
-  "code" : 200,
-  "transaction_ids" : ["$transaction_id1", "$transaction_id2", ...],
-}
-```
-
-##### Example Usage
-Through the website:
-Users can log in and use the UI to upload images or send text to be processed with all of the details handled for them.
-
-In order to make a direct API call outside of the web UI, a valid auth token will need to be present in the `POST` body and the image/text data will need to be present in the HTTP request header. Any request without a valid auth token will be thrown out. Registered users can retrieve their auth token by making a `GET` call to api.praxyk.com/users/{username}
-
-A successful API request will receive the response:
-```
-{
-  "code" : 200,
-  "transaction_id" : "$transaction_id",
-}
-```
-
-Following this, the server will redirect to `/results/`
-
-When the requested job is finished the server will push a notification to the user who made the request if the user has allowed notifications through their browser or in the `POST` request.
+### Results
