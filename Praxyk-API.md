@@ -660,7 +660,7 @@ When you query for your results, you get returned a bunch of dictionaries filled
 
 
 #### Predictions for POD-OCR
-Each request to the Ocular Character Recognition model of the POD service entails providing the API with a series of images, and you expect a string of characters comprising the OCR-models prediction to be returned for each image submitted. This is exactly what the prediction dictionary for the POD-OCR service returns.
+Each request to the Optical Character Recognition model of the POD service entails providing the API with a series of images, and you expect a string of characters comprising the OCR-models prediction to be returned for each image submitted. This is exactly what the prediction dictionary for the POD-OCR service returns.
 
 Below is a single request dictionary that corresponds to a POD-OCR transaction, notice that the prediction dictionary contains only one item - `result_string`. This is a single string that is the output of our OCR model on the image given by `item_name`.
 
