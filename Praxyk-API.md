@@ -314,6 +314,41 @@ page_size   | _int_      | The number of results on each page returned.  | Yes (
 
  
 **RESPONSE**
+
+If `pagination=True` (default action)
+```json
+{
+  "code" : 200,
+  "userid" : "$user_id",
+  "next_page" : "ap.praxyk.com/v1/transactions/?user_id=$user_id&page=$page_number+1",
+  "page" : {
+    "page_number" : "$page_number",
+    "transactions" : [
+      {
+        "trans_id" : "$trans_id1",
+        "user_id" : "$user_id1",
+        "command_url" : "$command_url1",
+        "data_url" : "$data_url1",
+        "results_url" : "api.praxyk.com/results/$trans_id1",
+        "user_url"  : "api.praxyk.com/users/$user_id1",
+        "status"   : "$status1",
+        "created_at" : "$created_at1",
+        "finished_at" : "$finished_at1",
+        "uploads_total" : "$num_files_uploaded1",
+        "uploads_success" : "$num_uploads_success1",
+        "uploads_failed" : "$num_uploads_failed1",
+        "size_total_KB" : "$total_files_size_KB1",
+        "uri" : "api.praxyk.com/transactions/$trans_id1",
+      },
+      {"..." : "..."},
+      {"..." : "..."}
+    ] 
+  }
+}
+ ```
+
+**RESPONSE**
+
 If `pagination=False`
 ```json
 {
@@ -342,43 +377,13 @@ If `pagination=False`
 }
  ```
 
-If `pagination=True` (default action)
-```json
-{
-  "code" : 200,
-  "userid" : "$user_id",
-  "next_page" : "ap.praxyk.com/v1/transactions/?user_id=$user_id&page=$page_number+1",
-  "page" : {
-    "page_number" : "$page_number",
-    {
-      "trans_id" : "$trans_id1",
-      "user_id" : "$user_id1",
-      "command_url" : "$command_url1",
-      "data_url" : "$data_url1",
-      "results_url" : "api.praxyk.com/results/$trans_id1",
-      "user_url"  : "api.praxyk.com/users/$user_id1",
-      "status"   : "$status1",
-      "created_at" : "$created_at1",
-      "finished_at" : "$finished_at1",
-      "uploads_total" : "$num_files_uploaded1",
-      "uploads_success" : "$num_uploads_success1",
-      "uploads_failed" : "$num_uploads_failed1",
-      "size_total_KB" : "$total_files_size_KB1",
-      "uri" : "api.praxyk.com/transactions/$trans_id1",
-    },
-    {"..." : "..."},
-    {"..." : "..."}
-  ] 
-}
- ```
-
 ___
 
 #### Get a Single Transaction
 After making a request to a Praxyk service, the user is returned a transaction ID. They can use that ID to call a route under this category, which will return the specifics of that instance. The transaction object returned includes information on the number of files in the request and the total size of those files, which will count towards user data-ingress charges.
 
 
-`GET /transactions/`
+`GET /transactions/{transaction_id}`
 
 **Parameters**
 
@@ -417,7 +422,7 @@ ___
 There are times when a user might want to change an active transaction, to cancel one in progress for instance. To do such they can use the route described below.
 
 
-`PUT /transactions/{trans_id}`
+`PUT /transactions/{transaction_id}`
 
 **Parameters**
 
