@@ -99,7 +99,7 @@ The users route (`/users/`) is used for all things related to individual users. 
 ___
 
 #### Add a New User
-Add a new user to the system. Only users with root privileges can add users to the system.
+Add a new user to the system. Any user can post a registration request, but they must confirm their email before they are allowed to login. Email confirmations are sent from our servers upon completion of this request. Note that emails must be unique in our system.
 
 `POST /users/`
 
