@@ -568,13 +568,13 @@ If `pagination=True` (default action)
       {
         "created_at": "2015-10-22 19:53:08", 
         "finished_at": "2015-10-22 19:53:14", 
-        "item_name": "beach.png", 
-        "item_number": 3, 
+        "item_name": "$image_name", 
+        "item_number": "$item_number", 
         "prediction": {
             "prediction_key1" : "prediction_val1", 
             "prediction_key2" : "prediction_val2", 
             "..."  : "..."
-        }
+        },
         "size_KB": "$result_size", 
         "status": "$result_status", 
         "uri": "http://api.praxyk.com/v1/results/{transaction_id}?page_size=1&page={$item_number}"
@@ -611,32 +611,71 @@ If `pagination=False`
 ```json
 {
   "code" : 200,
-  "userid" : "$user_id",
-  "transactions" : [
+  "results" : [
+      {
+        "created_at": "2015-10-22 19:53:08", 
+        "finished_at": "2015-10-22 19:53:14", 
+        "item_name": "$image_name", 
+        "item_number": "$item_number", 
+        "prediction": {
+            "prediction_key1" : "prediction_val1", 
+            "prediction_key2" : "prediction_val2", 
+            "..."  : "..."
+        },
+        "size_KB": "$result_size", 
+        "status": "$result_status", 
+        "uri": "http://api.praxyk.com/v1/results/{transaction_id}?page_size=1&page={$item_number}"
+      }, 
+      {"..." : "..."},
+      {"..." : "..."}
+    ] 
+  },
+  "transaction" :
     {
-      "trans_id" : "$trans_id1",
-      "user_id" : "$user_id1",
-      "command_url" : "$command_url1",
-      "data_url" : "$data_url1",
-      "results_url" : "api.praxyk.com/results/$trans_id1",
-      "user_url"  : "api.praxyk.com/users/$user_id1",
-      "status"   : "$status1",
+      "trans_id" : "$trans_id",
+      "user_id" : "$user_id",
+      "command_url" : "$command_url",
+      "data_url" : "$data_url",
+      "results_url" : "api.praxyk.com/results/$trans_id",
+      "user_url"  : "api.praxyk.com/users/$user_id",
+      "status"   : "$status",
       "service"  : "$praxyk_service1",
       "model" : "$praxyk_model1",
-      "created_at" : "$created_at1",
-      "finished_at" : "$finished_at1",
-      "uploads_total" : "$num_files_uploaded1",
-      "uploads_success" : "$num_uploads_success1",
-      "uploads_failed" : "$num_uploads_failed1",
-      "size_total_KB" : "$total_files_size_KB1",
-      "uri" : "api.praxyk.com/transactions/$trans_id1",
-    },
-    {"..." : "..."},
-    {"..." : "..."}
-  ] 
+      "created_at" : "$created_at",
+      "finished_at" : "$finished_at",
+      "uploads_total" : "$num_files_uploaded",
+      "uploads_success" : "$num_uploads_success",
+      "uploads_failed" : "$num_uploads_failed",
+      "size_total_KB" : "$total_files_size_KB",
+      "uri" : "api.praxyk.com/transactions/$trans_id",
+    }
 }
  ```
- 
-
 
 ___
+___
+
+### Predictions
+When you query for your results, you get returned a bunch of dictionaries filled with meta-data and a single sub-dictionary called `prediction` (see what's returned from `/results/XX` route above for more info). What that prediction dictionary contains depends on what service and model that result corresponds to. If you don't know what services and models are in terms of the Praxyk API, see the top of this spec.
+
+
+#### Predictions for POD-OCR
+Each request to the Ocular Character Recognition model of the POD service entails providing the API with a series of images, and you expect a string of characters comprising the OCR-models prediction to be returned for each image submitted. This is exactly what the prediction dictionary for the POD-OCR service returns.
+
+Below is a single request dictionary that corresponds to a POD-OCR transaction, notice that the prediction dictionary contains only one item - `result_string`. This is a single string that is the output of our OCR model on the image given by `item_name`.
+
+```json
+{
+   "created_at": "2015-10-22 19:53:08", 
+   "finished_at": "2015-10-22 19:53:14", 
+   "item_name": "$image_name", 
+   "item_number": $item_number, 
+   "prediction": {
+       "result_string" : "$ocr_prediction_string"
+   },
+   "size_KB": "$result_size", 
+   "status": "$result_status", 
+   "uri": "http://api.praxyk.com/v1/results/{transaction_id}?page_size=1&page={$item_number}"
+}
+```
+
