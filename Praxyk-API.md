@@ -136,7 +136,7 @@ To update an existing user, perform the action below. This action must be authen
 
  Name       | Type       | Description                         | Optional
 ----------- | ---------- | ----------------------------------- | ------------------
-   token    | _string_   | Users temporary access token.       | No
+   token    | _string_   | User's temporary access token.       | No
    email    | _string_   | The email associated with the user  | Yes
    password | _string_   | Updated password for the user       | Yes
  
@@ -166,7 +166,7 @@ This returns information on a user, their transactions, and results. Note that t
 
  Name       | Type       | Description                      | Optional
 ----------- | ---------- | -------------------------------- | ------------------
-   token    | _string_   | Users temporary access token.    | No
+   token    | _string_   | User's temporary access token.    | No
 
 **RESPONSE**
 ```json
@@ -195,7 +195,7 @@ This is a route restricted to administrators, if you have an admin key you can q
 
  Name        | Type       | Description                      | Optional
 ------------ | ---------- | -------------------------------- | ------------------
-   token     | _string_   | Users temporary access token.    | No
+   token     | _string_   | User's temporary access token.    | No
 reverse_sort | _bool_     | Tells us to return accounts, oldest to newest. | Yes (default=True)
  pagination  | _bool_     | If false, all results are dumped to the user.  | Yes (defaults to true)
    page      | _int_      | The 'page' of transactions you want returned.  | Yes (defaults to 1)
@@ -236,7 +236,7 @@ This call will remove the given user's account from our system, including all st
 
  Name       | Type       | Description                         | Optional
 ----------- | ---------- | ----------------------------------- | ------------------
-   token    | _string_   | Users temporary access token.       | No
+   token    | _string_   | User's temporary access token.       | No
 
 **RESPONSE**
 ```json
@@ -314,7 +314,7 @@ Some notes about return values - `command_url` is the url that the transaction w
 
  Name       | Type       | Description                                   | Optional
 ----------- | ---------- | --------------------------------------------- | ------------------
-   token    | _string_   | Users temporary access token.                 | No
+   token    | _string_   | User's temporary access token.                 | No
    user_id  | _string_   | ID of the user whose data you're requesting.  | Yes (required for regular-users)
  pagination | _bool_     | If false, all results are dumped to the user. | Yes (defaults to true)
    page     | _int_      | The 'page' of transactions you want returned. | Yes (defaults to 1)
@@ -401,7 +401,7 @@ After making a request to a Praxyk service, the user is returned a transaction I
 
  Name       | Type       | Description                                   | Optional
 ----------- | ---------- | --------------------------------------------- | ------------------
-   token    | _string_   | Users temporary access token.                 | No
+   token    | _string_   | User's temporary access token.                 | No
 
  
 **RESPONSE**
@@ -442,7 +442,7 @@ There are times when a user might want to change an active transaction, to cance
 
  Name       | Type       | Description                                   | Optional
 ----------- | ---------- | --------------------------------------------- | ------------------
-   token    | _string_   | Users temporary access token.                 | No
+   token    | _string_   | User's temporary access token.                 | No
    cancel   | _bool_     | Flag, if true any in-progress processing will stop.   | Yes
 
  
@@ -498,7 +498,7 @@ The names of the files you upload are important, they will be used to index the 
 
  Name       | Type       | Description                                   | Optional
 ----------- | ---------- | --------------------------------------------- | ------------------
-   token    | _string_   | Users temporary access token.                 | No
+   token    | _string_   | User's temporary access token.                 | No
    files    | _list_     | List of valid image file to perform recognition on. | No
 
 
@@ -551,7 +551,7 @@ Since each model returns a different format of prediction, the predictions retur
 
  Name       | Type       | Description                                   | Optional
 ----------- | ---------- | --------------------------------------------- | ------------------
-   token    | _string_   | Users temporary access token.                 | No
+   token    | _string_   | User's temporary access token.                 | No
  pagination | _bool_     | If false, all results are dumped to the user. | Yes (defaults to true)
    page     | _int_      | The 'page' of transactions you want returned. | Yes (defaults to 1)
 page_size   | _int_      | The number of results on each page returned.  | Yes (defaults to 100)
