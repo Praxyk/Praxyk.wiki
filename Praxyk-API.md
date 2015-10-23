@@ -326,7 +326,7 @@ If `pagination=False`
       "command_url" : "$command_url1",
       "data_url" : "$data_url1",
       "results_url" : "api.praxyk.com/results/$trans_id1",
-      "user_url"  : "api.praxyk.com/users/$user_id1"
+      "user_url"  : "api.praxyk.com/users/$user_id1",
       "status"   : "$status1",
       "created_at" : "$created_at1",
       "finished_at" : "$finished_at1",
@@ -356,7 +356,7 @@ If `pagination=True` (default action)
       "command_url" : "$command_url1",
       "data_url" : "$data_url1",
       "results_url" : "api.praxyk.com/results/$trans_id1",
-      "user_url"  : "api.praxyk.com/users/$user_id1"
+      "user_url"  : "api.praxyk.com/users/$user_id1",
       "status"   : "$status1",
       "created_at" : "$created_at1",
       "finished_at" : "$finished_at1",
@@ -398,7 +398,7 @@ After making a request to a Praxyk service, the user is returned a transaction I
       "command_url" : "$command_url",
       "data_url" : "$data_url",
       "results_url" : "api.praxyk.com/results/$trans_id",
-      "user_url"  : "api.praxyk.com/users/$user_id"
+      "user_url"  : "api.praxyk.com/users/$user_id",
       "status"   : "$status",
       "created_at" : "$created_at",
       "finished_at" : "$finished_at",
