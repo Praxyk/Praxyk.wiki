@@ -1,10 +1,14 @@
 ### Praxyk API Documentation
 
 #### Overview
-The API is our contract with all users of Praxyk services that defines exactly how to get data in and results out of our servers. Even the [main website](http://www.praxyk.com) is just a fancy wrapper around this API. At a high level, the API needs to allow users to do a few things.
- * Manage their user account. This includes registering an account, updating their information, and being able to query for information on their account. It also involved authenticating requests and managing transaction history.
- * Interact with our internal models. This mostly involved giving the users an interface to upload information to our servers to be analyzed.
- * Receive the results of their prediction requests. 
+The API is our contract with all users of Praxyk services that defines exactly how to get data into and results out of our servers. All interactions with our services, even through the [main website](http://www.praxyk.com), happens through requests to this API. 
+
+At a high level, the API needs to allow users to do a few things.
+ * Manage their user account. This includes registering an account, updating their information, and being able to query for information on their account. It also involves authenticating requests and managing transaction history.
+ * Submit requests to our internal models. This mostly involves giving the users an interface to upload information to our servers to be analyzed.
+ * Receive the results of their requests to our internal models.
+
+As of right now, `Praxyk API v.0.1` is live at `api.praxyk.com:5000`. This is not an official release and hence is subject to change, when we reach the official `v.1` release, the `api.praxyk.com/v1/` route will have it's features and structures frozen, guaranteeing a consistent interface to users.
 
 #### Note About Pagination
 Many routes that can return large batches of information to the user are paginated by default. This means that querying these routes will return a limited amount of data, along with a link to the next block of data. For example, calling a paginated-route with no page-related arguments will cause us to return page 0 with a default size of 100 values.
@@ -18,27 +22,51 @@ returns
 ```python
 {
  "code" : 200,
- "items" : ["$item1", "...", "$item100"],
- "next" : "api.praxyk.com/results/12345/?page=1"
+ "pages" : {
+    "page_number" : 1,
+    "results" : ["$item1", "...", "$item100"],
+ "next_page" : "api.praxyk.com/results/12345/?page=2"
 }
 ```
+
+**Note** -  Page numbers start from 1, not 0. 
 
 Every paginated route can take any of the following optional arguments 
  * `pagination` - Boolean, if false we dump all resources to the user in a list. Defaults to true.
  * `page_size` - Page-size tells us how many items to put on each page. The default is 100.
  * `page=X` - This tells us to return a single page, given by X, of size `page_size`.
- * `pages=X` - This tells us to return X pages, starting from 0.
- * `start_page=X&pages=Y` - This tells us a starting page, and how many pages you want to grab from that start.
 
-If conflicting arguments are given (example `pages=5&start_page=1&pages=8`) we will default to the last valid setting (so `start_page=1&pages=8` in this case). The exception to this is if the `pagination=false` flag is given, in which case all resources will be given to the user.
+Every request to a paginated route with `paginated=True` will be returned with a url to access the next page. If there is no next page, this will be the empty string.
+
+Turning off pagination returns a result like this (`N` is the total number of items for `/results/12345`)
+```sh
+GET api.praxyk.com/results/12345
+``` 
+
+returns
+
+```python
+{
+ "code" : 200,
+ "results" : ["$item1", "...", "$itemN"]
+}
+```
+
 
 
 #### API Routes
 
-**API Base** - `api.praxyk.com`
+
+ **API Base** - `api.praxyk.com`
+
+ **Current Version** - v.0.1
+
+ **Version 1 Release** - Early November, 2015
+
 
  * `/users/`
    * `GET /users/{user_id}`
+   * `GET /users/`
    * `POST /users/`
    * `PUT /users/{user_id}`
    * `DELETE /users/{user_id}`
@@ -70,7 +98,7 @@ The users route (`/users/`) is used for all things related to individual users. 
 ___
 
 #### Add a New User
-Add a new user to the system. Only users with root priviledges can add users to the system.
+Add a new user to the system. Only users with root privileges can add users to the system.
 
 `POST /users/`
 
@@ -90,6 +118,7 @@ Add a new user to the system. Only users with root priviledges can add users to 
     "email": "$new_email",
     "userid" : "$user_id",
     "name" : "$user_name",
+    "active" : "$account_confirmed",
     "uri" : "api.praxyk.com/users/$user_id",
     "transactions_url" : "api.praxyk.com/transactions/?user_id=$user_id",
     "created_at" : "$creation_time"
@@ -118,6 +147,7 @@ To update an existing user, perform the action below. This action must be authen
     "email": "$new_email",
     "userid" : "$user_id",
     "name" : "$user_name",
+    "active" : "$account_confirmed",
     "uri" : "api.praxyk.com/users/$user_id",
     "transactions_url" : "api.praxyk.com/transactions/?user_id=$user_id",
     "created_at" : "$creation_time"
@@ -145,10 +175,52 @@ This returns information on a user, their transactions, and results. Note that t
     "email": "$new_email",
     "userid" : "$user_id",
     "name" : "$user_name",
+    "active" : "$account_confirmed",
     "uri" : "api.praxyk.com/users/$user_id",
     "transactions_url" : "api.praxyk.com/transactions/?user_id=$user_id",
     "created_at" : "$creation_time"
-  } 
+  }
+ }
+ ```
+
+___
+
+#### Get All User's Info
+This is a route restricted to administrators, if you have an admin key you can query this route to get a paginated list of users sorted on their creation time in either ascending or descending order.
+
+`GET /users/`
+
+**Parameters**
+
+ Name        | Type       | Description                      | Optional
+------------ | ---------- | -------------------------------- | ------------------
+   token     | _string_   | Users temporary access token.    | No
+reverse_sort | _bool_     | Tells us to return accounts, oldest to newest. | Yes (default=True)
+ pagination  | _bool_     | If false, all results are dumped to the user.  | Yes (defaults to false)
+   page      | _int_      | The 'page' of transactions you want returned.  | Yes (defaults to 0)
+page_size    | _int_      | The number of results on each page returned.   | Yes (defaults to 100)
+
+**RESPONSE**
+```json
+{
+  "code" : 200,
+  "next_page" : "api.praxyk.com/users/?page=$page+1",
+  "page" : {
+      "page_number" : "$page",
+      "users" : [
+        {
+           "email": "$new_email",
+           "userid" : "$user_id",
+           "name" : "$user_name",
+           "active" : "$account_confirmed",
+           "uri" : "api.praxyk.com/users/$user_id",
+           "transactions_url" : "api.praxyk.com/transactions/?user_id=$user_id",
+           "created_at" : "$creation_time"
+         },
+         {"..." : "..."},
+         {"..." : "..."}
+     ]
+   }
  }
  ```
 
@@ -173,10 +245,11 @@ This call will remove the given user's account from our system, including all st
     "email": "$new_email",
     "userid" : "$user_id",
     "name" : "$user_name",
+    "active" : "$account_confirmed",
     "uri" : "api.praxyk.com/users/$user_id",
     "transactions_url" : "api.praxyk.com/transactions/?user_id=$user_id",
     "created_at" : "$creation_time"
-  }  
+  } 
 }
  ```
 ___
@@ -237,9 +310,7 @@ This route can be used to access a user's entire history of transactions. Users 
    user_id  | _string_   | ID of the user whose data you're requesting.  | No
  pagination | _bool_     | If false, all results are dumped to the user. | Yes (defaults to false)
    page     | _int_      | The 'page' of transactions you want returned. | Yes (defaults to 0)
-   pages    | _int_      | The number of pages to be returned (from `start_page` if provided or 0 if not) | Yes (defaults to 0)
 page_size   | _int_      | The number of results on each page returned.  | Yes (defaults to 100)
-start_page  | _int_      | Only valid when used with `pages`, tells us the start page to return.  | Yes (defaults to 100)
 
  
 **RESPONSE**
