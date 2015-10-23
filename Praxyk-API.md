@@ -19,13 +19,13 @@ GET api.praxyk.com/results/12345/
 
 returns
 
-```python
+```json
 {
  "code" : 200,
  "page" : {
     "page_number" : 1,
     "results" : ["$item1", "...", "$item100"],
- }
+ },
  "next_page" : "api.praxyk.com/results/12345/?page=2"
 }
 ```
