@@ -15,8 +15,9 @@
 
 [TLP](https://github.com/jhallard/Praxyk/wiki/TLP)
 
-[Website](https://github.com/jhallard/Praxyk/wiki/Website)
+[DB Models](https://github.com/jhallard/Praxyk/wiki/DB_Models)
 
+[Website](https://github.com/jhallard/Praxyk/wiki/Website)
 
 [DevOps](https://github.com/jhallard/Praxyk/wiki/DevOps)
  
