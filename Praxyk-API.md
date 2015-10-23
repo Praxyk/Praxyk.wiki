@@ -196,7 +196,7 @@ This is a route restricted to administrators, if you have an admin key you can q
 ------------ | ---------- | -------------------------------- | ------------------
    token     | _string_   | Users temporary access token.    | No
 reverse_sort | _bool_     | Tells us to return accounts, oldest to newest. | Yes (default=True)
- pagination  | _bool_     | If false, all results are dumped to the user.  | Yes (defaults to false)
+ pagination  | _bool_     | If false, all results are dumped to the user.  | Yes (defaults to true)
    page      | _int_      | The 'page' of transactions you want returned.  | Yes (defaults to 0)
 page_size    | _int_      | The number of results on each page returned.   | Yes (defaults to 100)
 
@@ -315,7 +315,7 @@ Some notes about return values - `command_url` is the url that the transaction w
 ----------- | ---------- | --------------------------------------------- | ------------------
    token    | _string_   | Users temporary access token.                 | No
    user_id  | _string_   | ID of the user whose data you're requesting.  | Yes (required for regular-users)
- pagination | _bool_     | If false, all results are dumped to the user. | Yes (defaults to false)
+ pagination | _bool_     | If false, all results are dumped to the user. | Yes (defaults to true)
    page     | _int_      | The 'page' of transactions you want returned. | Yes (defaults to 0)
 page_size   | _int_      | The number of results on each page returned.  | Yes (defaults to 100)
 
@@ -551,7 +551,7 @@ Since each model returns a different format of prediction, the predictions retur
  Name       | Type       | Description                                   | Optional
 ----------- | ---------- | --------------------------------------------- | ------------------
    token    | _string_   | Users temporary access token.                 | No
- pagination | _bool_     | If false, all results are dumped to the user. | Yes (defaults to false)
+ pagination | _bool_     | If false, all results are dumped to the user. | Yes (defaults to true)
    page     | _int_      | The 'page' of transactions you want returned. | Yes (defaults to 0)
 page_size   | _int_      | The number of results on each page returned.  | Yes (defaults to 100)
 
