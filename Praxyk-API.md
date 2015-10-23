@@ -545,7 +545,7 @@ You can recover the results of your requests by querying this route with a speci
 Since each model returns a different format of prediction, the predictions returned from each model are in their own dictionary under `result['prediction']`. Based on the model and service types of the transaction (OCR, spam-recognition, etc.), you can figure out how to get the relevant data out of the prediction dictionary. The data returned in the prediction dictionary for each specific service is in the next section of this spec.
 
 
-`GET /result/{transaction_id}`
+`GET /results/{transaction_id}`
 
 **Parameters**
 
