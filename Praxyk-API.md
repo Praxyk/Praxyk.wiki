@@ -1,4 +1,4 @@
-### Praxyk API Documentation
+## Praxyk API Documentation
 
 #### Overview
 The API is our contract with all users of Praxyk services that defines exactly how to get data into and results out of our servers. All interactions with our services, even through the [main website](http://www.praxyk.com), happens through requests to this API. 
