@@ -19,14 +19,15 @@ sudo pip install flask-cors
 sudo apt-get install redis-server redis-tools python-redis
 ```
 
-To set it up so that the API runs on an apache server on port 80 instead of port 5000, use the code below.
+### Live Server Requirements
+To run the Flask App on Port 80 using an Apache2 server install the two items below.
 
 ```sh
 sudo apt-get install apache2
 sudo apt-get install libapache2-mod-wsgi
 ```
 
-#### Setup
+#### Setup Development Server
 All of the code needed to run the API server is under the `/praxyk/api/` directory, but the config files needed to actually access the databases and other services are not located in the repository. Ask a team member for these config files if you need them.
 
 Start by getting the most recent API code.
@@ -41,9 +42,9 @@ cd praxyk/api/
 > Running on 127.0.0.1:5000
 ```
 
-The above command launches the app on `localhost`, to expose the API to the external world simply don't give the `--local` flag.
+The above command launches the app on `localhost`, to expose the API to the external world simply don't give the `--local` flag. Note that running the app this way will always cause it to be on port 5000. To have it run in production mode (port 80 on apache2 server), see two sections below.
 
-#### Update Server Code
+#### Update Dev Server Code
 On the Praxyk API server, if you want to pull the newest code you can run the `~/update_api_server` script (it's already on the server). The script is given below : 
 
 ```sh
@@ -52,3 +53,7 @@ mv ~/praxyk-api ~/praxyk-api-bak
 git clone -b api https://github.com/jhallard/praxyk ~/praxyk-api
 cd ~/praxyk-api/api
 ```
+
+
+### Setting up the Production Server
+TODO 
