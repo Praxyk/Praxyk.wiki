@@ -19,6 +19,13 @@ sudo pip install flask-cors
 sudo apt-get install redis-server redis-tools python-redis
 ```
 
+To set it up so that the API runs on an apache server on port 80 instead of port 5000, use the code below.
+
+```sh
+sudo apt-get install apache2
+sudo apt-get install libapache2-mod-wsgi
+```
+
 #### Setup
 All of the code needed to run the API server is under the `/praxyk/api/` directory, but the config files needed to actually access the databases and other services are not located in the repository. Ask a team member for these config files if you need them.
 
