@@ -8,7 +8,7 @@ At a high level, the API needs to allow users to do a few things.
  * Submit requests to our internal models. This mostly involves giving the users an interface to upload information to our servers to be analyzed.
  * Receive the results of their requests to our internal models.
 
-As of right now, `Praxyk API v.0.1` is live at `api.praxyk.com:5000`. This is not an official release and hence is subject to change, when we reach the official `v.1` release, the `api.praxyk.com/v1/` route will have it's features and structures frozen, guaranteeing a consistent interface to users.
+As of right now, `Praxyk API v.0.1` is live at `api.praxyk.com`. This is not an official release and hence is subject to change, when we reach the official `v.1` release, the `api.praxyk.com/v1/` route will have it's features and structures frozen, guaranteeing a consistent interface to users.
 
 #### Notes About Pagination
 Many routes that can return large batches of information to the user are paginated by default. This means that querying these routes will return a limited amount of data, along with a link to the next block of data. For example, calling a paginated-route with no page-related arguments will cause us to return page 0 with a default size of 100 values.
