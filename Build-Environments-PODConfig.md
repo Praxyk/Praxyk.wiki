@@ -7,7 +7,8 @@ Prediction on Demand is a service that has actively running ML models encapsulat
 This will install the necessary Tesseract library and other dependencies on an Ubuntu 14.04 VM.
 
 ```sh
-sudo apt-get install libboost-math-dev libboost-program-options-dev libboost-random-dev \
+sudo apt-get update
+sudo apt-get install cmake git ssh libboost-math-dev libboost-program-options-dev libboost-random-dev \
 libboost-test-dev libxml2-dev libarmadillo-dev automake libtool cmake swig python-dev \
 libleptonica-dev libfann-dev libicu-dev libpango1.0-dev libcairo2-dev libboost-thread-dev \
 libopencv-core-dev
