@@ -9,7 +9,7 @@ This will install the necessary Tesseract library and other dependencies on an U
 ```sh
 sudo apt-get update
 sudo apt-get install cmake git ssh libboost-math-dev libboost-program-options-dev libboost-random-dev \
-libboost-test-dev libxml2-dev libarmadillo-dev automake libtool cmake swig python-dev \
+libboost-test-dev libxml2-dev libarmadillo-dev automake autotools-dev libtool cmake swig python-dev \
 libleptonica-dev libfann-dev libicu-dev libpango1.0-dev libcairo2-dev libboost-thread-dev \
 libopencv-dev
 git clone https://github.com/tesseract-ocr/tesseract -b 3.02.02
