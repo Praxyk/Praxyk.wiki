@@ -26,7 +26,9 @@ returns
     "page_number" : 1,
     "results" : ["$item1", "...", "$item100"],
  },
- "next_page" : "api.praxyk.com/results/12345/?page=2"
+ "next_page" : "api.praxyk.com/results/12345/?page=2",
+  "first_page" : "api.praxyk.com/results/12345/?page=1",
+  "last_page" : "api.praxyk.com/results/12345/?page=6"
 }
 ```
 
@@ -206,6 +208,8 @@ page_size    | _int_      | The number of results on each page returned.   | Yes
 {
   "code" : 200,
   "next_page" : "api.praxyk.com/users/?page=$page+1",
+  "first_page" : "api.praxyk.com/users/?page=1",
+  "last_page" : "api.praxyk.com/users/?page=${total/page_size + 1}",
   "page" : {
       "page_number" : "$page",
       "users" : [
@@ -329,6 +333,8 @@ If `pagination=True` (default action)
   "code" : 200,
   "userid" : "$user_id",
   "next_page" : "http://api.praxyk.com/v1/transactions/?user_id=$user_id&page=$page_number+1",
+  "first_page" : "http://api.praxyk.com/v1/transactions/?user_id=$user_id&page=1",
+  "last_page" : "http://api.praxyk.com/v1/transactions/?user_id=$user_id&page=${total/page_size + 1}",
   "page" : {
     "page_number" : "$page_number",
     "transactions" : [
@@ -562,6 +568,8 @@ If `pagination=True` (default action)
 {
   "code" : 200,
   "next_page" : "http://api.praxyk.com/v1/results/{transaction_id}?page=$page_number+1",
+  "first_page" : "http://api.praxyk.com/v1/results/transaction_id}?page=1",
+  "last_page" : "http://api.praxyk.com/v1/results/transaction_id}?page=${total/page_size + 1}",
   "page" : {
     "page_number" : "$page_number",
     "results" : [
@@ -678,4 +686,3 @@ Below is a single request dictionary that corresponds to a POD-OCR transaction, 
    "uri": "http://api.praxyk.com/v1/results/{transaction_id}?page_size=1&page={$item_number}"
 }
 ```
-
