@@ -301,7 +301,7 @@ ___
 
 ### Transactions
 `api.praxyk.com/transactions/` is the portal for all specific transaction information. Transactions are records that are generated for every service request that a user makes through our API. For instance, if a user makes a request to `api.praxyk.com/pod/bayes_spam/` with 100 email-bodies as data, a single transaction record is generated to group together those 100 inputs and their corresponding outputs.
-The user is given the ID of this transaction as a return to making the call to the `/pod/` service, and they can use this ID to obtain information on the status of their request by using the routes described in this section.
+The user is given the ID of this transaction as a return to making the call to the `/pod/` service, and they can use this ID to obtain information on the status of their request by using the routes described in this section. Transactions can also be named upon creation, which makes it easier to recall what purpose each transaction served.
 
 
 ___
@@ -318,7 +318,7 @@ Some notes about return values - `command_url` is the url that the transaction w
 
  Name       | Type       | Description                                   | Optional
 ----------- | ---------- | --------------------------------------------- | ------------------
-   token    | _string_   | User's temporary access token.                 | No
+   token    | _string_   | User's temporary access token.                | No
    user_id  | _string_   | ID of the user whose data you're requesting.  | Yes (required for regular-users)
  pagination | _bool_     | If false, all results are dumped to the user. | Yes (defaults to true)
    page     | _int_      | The 'page' of transactions you want returned. | Yes (defaults to 1)
@@ -340,6 +340,7 @@ If `pagination=True` (default action)
     "transactions" : [
       {
         "trans_id" : "$trans_id1",
+        "name"  : "$trans_name1",
         "user_id" : "$user_id1",
         "command_url" : "$command_url1",
         "data_url" : "$data_url1",
@@ -373,6 +374,7 @@ If `pagination=False`
   "transactions" : [
     {
       "trans_id" : "$trans_id1",
+      "name" : "$trans_name1",
       "user_id" : "$user_id1",
       "command_url" : "$command_url1",
       "data_url" : "$data_url1",
@@ -417,6 +419,7 @@ After making a request to a Praxyk service, the user is returned a transaction I
   "transaction" :
     {
       "trans_id" : "$trans_id",
+      "name" : "$trans_name",
       "user_id" : "$user_id",
       "command_url" : "$command_url",
       "data_url" : "$data_url",
@@ -459,6 +462,7 @@ There are times when a user might want to change an active transaction, to cance
   "transaction" :
     {
       "trans_id" : "$trans_id",
+      "name" : "$trans_name",
       "command_url" : "$command_url",
       "data_url" : "$data_url",
       "results_url" : "api.praxyk.com/results/$trans_id",
@@ -515,6 +519,7 @@ This route is used to instantiate a new request to the POD Ocular Character Reco
   "transaction" :
     {
       "trans_id" : "$trans_id",
+      "name" : "$trans_name",
       "user_id" : "$user_id",
       "command_url" : "$command_url",
       "data_url" : "$data_url",
@@ -594,6 +599,7 @@ If `pagination=True` (default action)
   "transaction" :
     {
       "trans_id" : "$trans_id",
+      "name" : "$trans_name",
       "user_id" : "$user_id",
       "command_url" : "$command_url",
       "data_url" : "$data_url",
@@ -641,6 +647,7 @@ If `pagination=False`
   "transaction" :
     {
       "trans_id" : "$trans_id",
+      "name" : "$trans_name",
       "user_id" : "$user_id",
       "command_url" : "$command_url",
       "data_url" : "$data_url",
