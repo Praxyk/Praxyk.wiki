@@ -27,8 +27,9 @@ returns
     "results" : ["$item1", "...", "$item100"],
  },
  "next_page" : "api.praxyk.com/results/12345/?page=2",
-  "first_page" : "api.praxyk.com/results/12345/?page=1",
-  "last_page" : "api.praxyk.com/results/12345/?page=6"
+ "prev_page" : "",
+ "first_page" : "api.praxyk.com/results/12345/?page=1",
+ "last_page" : "api.praxyk.com/results/12345/?page=6"
 }
 ```
 
@@ -74,6 +75,7 @@ returns
    * `PUT /users/{user_id}`
    * `DELETE /users/{user_id}`
  * `/tokens/`
+   * `GET /tokens/`
    * `POST /tokens/`
  * `/pod/`
    * `GET /pod/`
@@ -87,7 +89,7 @@ returns
  * `/transactions/`
    * `GET /transactions/`
    * `GET /transactions/{transaction_id}`
-   * `DELETE /transactions/{transaction_id}`
+   * `PUT /transactions/{transaction_id}`
  * `/results/`
    * `GET /results/{transaction_id}` 
 
@@ -119,7 +121,7 @@ Add a new user to the system. Any user can post a registration request, but they
   "code" : 200,
   "user" : {
     "email": "$new_email",
-    "userid" : "$user_id",
+    "user_id" : "$user_id",
     "name" : "$user_name",
     "active" : "$account_confirmed",
     "uri" : "api.praxyk.com/users/$user_id",
@@ -148,7 +150,7 @@ To update an existing user, perform the action below. This action must be authen
   "code" : 200,
   "user" : {
     "email": "$new_email",
-    "userid" : "$user_id",
+    "user_id" : "$user_id",
     "name" : "$user_name",
     "active" : "$account_confirmed",
     "uri" : "api.praxyk.com/users/$user_id",
@@ -176,7 +178,7 @@ This returns information on a user, their transactions, and results. Note that t
   "code" : 200,
   "user" : {
     "email": "$new_email",
-    "userid" : "$user_id",
+    "user_id" : "$user_id",
     "name" : "$user_name",
     "active" : "$account_confirmed",
     "uri" : "api.praxyk.com/users/$user_id",
@@ -215,7 +217,7 @@ page_size    | _int_      | The number of results on each page returned.   | Yes
       "users" : [
         {
            "email": "$new_email",
-           "userid" : "$user_id",
+           "user_id" : "$user_id",
            "name" : "$user_name",
            "active" : "$account_confirmed",
            "uri" : "api.praxyk.com/users/$user_id",
@@ -248,7 +250,7 @@ This call will remove the given user's account from our system, including all st
   "code" : 200,
   "user" : {
     "email": "$new_email",
-    "userid" : "$user_id",
+    "user_id" : "$user_id",
     "name" : "$user_name",
     "active" : "$account_confirmed",
     "uri" : "api.praxyk.com/users/$user_id",
@@ -285,7 +287,7 @@ This is used to get a temp access token that authorizes and validates the given 
   "code" : 200,
   "user" : {
     "email": "$new_email",
-    "userid" : "$user_id",
+    "user_id" : "$user_id",
     "name" : "$user_name",
     "active" : "$account_confirmed",
     "uri" : "api.praxyk.com/users/$user_id",
@@ -331,7 +333,7 @@ If `pagination=True` (default action)
 ```json
 {
   "code" : 200,
-  "userid" : "$user_id",
+  "user_id" : "$user_id",
   "next_page" : "http://api.praxyk.com/v1/transactions/?user_id=$user_id&page=$page_number+1",
   "first_page" : "http://api.praxyk.com/v1/transactions/?user_id=$user_id&page=1",
   "last_page" : "http://api.praxyk.com/v1/transactions/?user_id=$user_id&page=${total/page_size + 1}",
@@ -370,7 +372,7 @@ If `pagination=False`
 ```json
 {
   "code" : 200,
-  "userid" : "$user_id",
+  "user_id" : "$user_id",
   "transactions" : [
     {
       "trans_id" : "$trans_id1",
