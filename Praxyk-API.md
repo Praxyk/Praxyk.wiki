@@ -77,6 +77,10 @@ returns
  * `/tokens/`
    * `GET /tokens/`
    * `POST /tokens/`
+ * `/payment/`
+   * `GET /payment/`
+   * `POST /payment/`
+   * `DELETE /payment/`
  * `/pod/`
    * `GET /pod/`
    * `/pod/ocr/`
@@ -301,6 +305,24 @@ This is used to get a temp access token that authorizes and validates the given 
 ___
 ___
 
+### Payments
+`api.praxyk.com/payment/` is the handler for payment method information. This includes setting, removing, and viewing.
+
+___
+
+#### Get Payment Information
+This route returns the payment information of a user. To implement the call, the user must be authenticated with an auth token and only their payment info is returned.
+
+`GET /payment/{user_id}`
+**Parameters**
+
+ Name       | Type       | Description                                   | Optional
+----------- | ---------- | --------------------------------------------- | ------------------
+   token    | _string_   | User's temporary access token.                | No
+   user_id  | _string_   | ID of the user whose data you're requesting.  | No
+
+___
+___
 ### Transactions
 `api.praxyk.com/transactions/` is the portal for all specific transaction information. Transactions are records that are generated for every service request that a user makes through our API. For instance, if a user makes a request to `api.praxyk.com/pod/bayes_spam/` with 100 email-bodies as data, a single transaction record is generated to group together those 100 inputs and their corresponding outputs.
 The user is given the ID of this transaction as a return to making the call to the `/pod/` service, and they can use this ID to obtain information on the status of their request by using the routes described in this section. Transactions can also be named upon creation, which makes it easier to recall what purpose each transaction served.
