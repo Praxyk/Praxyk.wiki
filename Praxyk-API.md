@@ -314,12 +314,66 @@ ___
 This route returns the payment information of a user. To implement the call, the user must be authenticated with an auth token and only their payment info is returned.
 
 `GET /payment/{user_id}`
+
 **Parameters**
 
  Name       | Type       | Description                                   | Optional
 ----------- | ---------- | --------------------------------------------- | ------------------
    token    | _string_   | User's temporary access token.                | No
    user_id  | _string_   | ID of the user whose data you're requesting.  | No
+
+**RESPONSE**
+
+```javascript
+{
+  "code":200,
+  "message":"",
+  "number":last4,
+  "exp_month":exp_month,
+  "exp_year":exp_year,
+  "name":"name",
+  "address1":"address_line1",
+  "address2":"address_line2",
+  "city":"address_city",
+  "state":"address_state",
+  "zip":address_zip,
+  "brand":"brand"
+}
+```
+
+___
+
+#### Add Payment Information
+This route adds the payment information to a user. To implement the call, the user must be authenticated with an auth token and their payment info is added to only their account. The credit/debit card information must pass cvc check and billing address check i norder to be valid.
+
+`POST /payment/{user_id}`
+
+
+**Parameters**
+
+ Name           | Type       | Description                                   | Optional
+--------------- | ---------- | --------------------------------------------- | ------------------
+   token        | _string_   | User's temporary access token.                | No
+   user_id      | _string_   | ID of the user whose data you're requesting.  | No
+   name         | _string_   | Name of the Card Holder.                      | No
+   card_number  | _int_      | Number of the credit/debit card.              | No
+   exp_month    | _int_      | Month of the expiration date.                 | No
+   exp_year     | _int_      | Year of the expiration date.                  | No
+   cvc          | _int_      | The security code on the back of the card.    | No
+   address1     | _string_   | The first line of the billing address.        | No
+   address2     | _string_   | The second line of the billing address.       | Yes
+   city         | _string_   | The city of the billing address.              | No
+   state        | _string_   | The state of the billing address.             | No
+   zip          | _int_      | The zip code of the billing address.          | No
+   
+**RESPONSE**
+
+```json
+{
+  "code":200,
+  "message":"The Card was added!"
+}
+```
 
 ___
 ___
