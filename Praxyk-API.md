@@ -344,7 +344,7 @@ This route returns the payment information of a user. To implement the call, the
 ___
 
 #### Add Payment Information
-This route adds the payment information to a user. To implement the call, the user must be authenticated with an auth token and their payment info is added to only their account. The credit/debit card information must pass cvc check and billing address check i norder to be valid.
+This route adds the payment information to a user. To implement the call, the user must be authenticated with an auth token and their payment info is added to only their account. The credit/debit card information must pass cvc and billing address checks inorder to be valid.
 
 `POST /payment/{user_id}`
 
