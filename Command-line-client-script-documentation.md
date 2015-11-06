@@ -1,6 +1,6 @@
 #praxyk_client documentation v0.1
 
-##This is the script that will wrap our python bindings like the devops_client.py script.
+###This is the script that will wrap our python bindings like the devops_client.py script.
 It is run by typing 'praxyk_client' from the command line
 
 Users will be prompted with a similar interface to our devops client script
@@ -9,14 +9,14 @@ Users will be prompted with a similar interface to our devops client script
   -if the requested action is not supported a message will tell the user
     and remind them that they can press help if so.
 
-##command line args:
+###command line args:
   --root: checks for a valid root auth token in the config file, if none exists the
     script terminates with an error message
   --debug: turns on debugging statements
   --quiet: turns off default mode of printing lots of output to describe the results
     of each command
 
-##actions to be implemented (possible command names in parenthesis):
+###actions to be implemented (possible command names in parenthesis):
   -USER:
     -(login): log in to praxyk api and store user auth token in ~/.praxyk_client/config
         if it does not already exist
