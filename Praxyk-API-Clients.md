@@ -26,7 +26,7 @@ This will walk your through the steps of installing the various command-line uti
 #### Client Bindings Status
 Language       | Status      | Info      
 -------------- | ----------- | ----------------------------------------------------
-CL Utility     | In Progress | This is an interactive program that can be used to access the entire range of Praxyk services from a terminal.
+CL Utility     | In Progress | This is an interactive program that can be used to access the entire range of Praxyk services from a terminal. v.1 documentation available here [CL Documentation](https://github.com/Praxyk/Praxyk/wiki/Command-line-client-script-documentation)
 Python         | In Progress | Python is the first language we plan to make bindings for, v.1 should be done soon.
 C++            | Planned     | We would like to make some C++ bindings but it isn't very high on the priority list.
 
