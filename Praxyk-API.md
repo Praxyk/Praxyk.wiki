@@ -81,6 +81,8 @@ returns
    * `GET /payment/`
    * `POST /payment/`
    * `DELETE /payment/`
+ * `/coupon/`
+   * `POST /coupon/`
  * `/pod/`
    * `GET /pod/`
    * `/pod/ocr/`
@@ -372,6 +374,56 @@ This route adds the payment information to a user. To implement the call, the us
 {
   "code":200,
   "message":"The Card was added!"
+}
+```
+___
+
+#### Remove Payment Information
+This will remove your payment information as well as deactivate your account which won't let you make any more requests via the api. 
+
+`DELETE /payment/{user_id}`
+
+**Parameters**
+
+ Name           | Type       | Description                                   | Optional
+--------------- | ---------- | --------------------------------------------- | ------------------
+   token        | _string_   | User's temporary access token.                | No
+   user_id      | _string_   | ID of the user whose data you're requesting.  | No
+
+**RESPONSE**
+
+```json
+{
+  "code":200,
+  "message":"The Card was removed"
+```
+___
+___
+
+### Coupons
+`api.praxyk.com/coupon/` is the portal to add coupons to your account. There may only be one coupon active at a time and it must be valid.
+
+___
+
+#### Add a Coupon 
+This is the only route available and will replace the coupon if there is already one active.
+
+`POST /coupon/{user_id}`
+
+**Parameters**
+
+ Name           | Type       | Description                                   | Optional
+--------------- | ---------- | --------------------------------------------- | ------------------
+   token        | _string_   | User's temporary access token.                | No
+   user_id      | _string_   | ID of the user whose data you're requesting.  | No
+   coupon       | _string_   | Coupon Code                                   | No
+
+**RESPONSE**
+
+```json
+{
+  "code":200,
+  "message":"The Coupon was added!"
 }
 ```
 
