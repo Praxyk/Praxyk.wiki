@@ -83,21 +83,21 @@ returns
    * [`DELETE /payment/`](#remove-payment-information)
  * [`/coupon/`](#coupons)
    * [`POST /coupon/`](#add-a-coupon)
- * [`/pod/`]()
-   * `GET /pod/`
-   * `/pod/ocr/`
-     * `GET /pod/ocr/`
-     * `POST /pod/ocr/`
-   * `/pod/bayes_spam/`
-     * `GET /pod/bayes_spam/`
-     * `POST /pod/bayes_spam/`
- * `/tlp/`
- * `/transactions/`
-   * `GET /transactions/`
-   * `GET /transactions/{transaction_id}`
-   * `PUT /transactions/{transaction_id}`
- * `/results/`
-   * `GET /results/{transaction_id}` 
+ * [`/pod/`](#pod)
+   * [`GET /pod/`](#)
+   * [`/pod/ocr/`](#pod-ocr)
+     * [`GET /pod/ocr/`](#)
+     * [`POST /pod/ocr/`](#make-a-new-pod-ocr-request)
+   * [`/pod/bayes_spam/`](#)
+     * [`GET /pod/bayes_spam/`](#)
+     * [`POST /pod/bayes_spam/`](#)
+ * [`/tlp/`](#)
+ * [`/transactions/`](#transactions)
+   * [`GET /transactions/`](#get-all-user-transactions)
+   * [`GET /transactions/{transaction_id}`](#get-a-single-transaction)
+   * [`PUT /transactions/{transaction_id}`](#update-a-transaction)
+ * [`/results/`](#results)
+   * [`GET /results/{transaction_id}`](#get-results-for-a-single-transaction) 
 
 ___
 ___
