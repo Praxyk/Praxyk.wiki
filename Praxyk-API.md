@@ -68,7 +68,7 @@ returns
  **Version 1 Release** - Early November, 2015
 
 
- * `/users/`
+ * [`/users/`](#users-route)
    * `GET /users/{user_id}`
    * `GET /users/`
    * `POST /users/`
@@ -639,6 +639,7 @@ This route is used to instantiate a new request to the POD Ocular Character Reco
 ----------- | ---------- | --------------------------------------------- | ------------------
    token    | _string_   | User's temporary access token.                 | No
    files    | _list_     | List of valid image file to perform recognition on. | No
+   name     | _string_   | Name to store the Transaction under.   | Yes (defaults to "user_{$user_id}_trans_{$trans_id}")
 
 
  
