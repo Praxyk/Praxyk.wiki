@@ -69,14 +69,14 @@ returns
 
 
  * [`/users/`](#users-route)
-   * `GET /users/{user_id}`
-   * `GET /users/`
-   * `POST /users/`
-   * `PUT /users/{user_id}`
-   * `DELETE /users/{user_id}`
- * `/tokens/`
-   * `GET /tokens/`
-   * `POST /tokens/`
+   * [`GET /users/{user_id}`](#get-a-users-info)
+   * [`GET /users/`](#get-all-users-info)
+   * [`POST /users/`](#add-a-new-user)
+   * [`PUT /users/{user_id}`(#update-an-existing-user)
+   * [`DELETE /users/{user_id}`](#delete-a-user)
+ * [`/tokens/`](#tokens)
+   * `GET /tokens/`](#
+   * `POST /tokens/`](#validate-a-user-get-an-access-token)
  * `/payment/`
    * `GET /payment/`
    * `POST /payment/`
@@ -285,6 +285,37 @@ This is used to get a temp access token that authorizes and validates the given 
 ----------- | ---------- | ---------------------------------------- | ------------------
  email      | _string_   | the email of the user being validated.   | No
  password   | _string_   | The user's password.                     | No
+
+ 
+**RESPONSE**
+```json
+{
+  "code" : 200,
+  "user" : {
+    "email": "$new_email",
+    "user_id" : "$user_id",
+    "name" : "$user_name",
+    "active" : "$account_confirmed",
+    "uri" : "api.praxyk.com/users/$user_id",
+    "transactions_url" : "api.praxyk.com/transactions/?user_id=$user_id",
+    "created_at" : "$creation_time"
+  }, 
+  "token" : "$token_str",
+ }
+ ```
+
+___
+
+#### Confirm an Access Token
+This route can be used to confirm that an access token is valid, and will return the same information that is returned upon logging in with an email and password.
+
+`GET /tokens/`
+
+**Parameters**
+
+ Name       | Type       | Description                              | Optional
+----------- | ---------- | ---------------------------------------- | ------------------
+token       | _string_   | User's temporary access token.           | No
 
  
 **RESPONSE**
