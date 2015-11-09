@@ -75,15 +75,15 @@ returns
    * [`PUT /users/{user_id}`](#update-an-existing-user)
    * [`DELETE /users/{user_id}`](#delete-a-user)
  * [`/tokens/`](#tokens)
-   * `GET /tokens/`](#
+   * `GET /tokens/`](#confirm-an-access-token)
    * `POST /tokens/`](#validate-a-user-get-an-access-token)
- * `/payment/`
-   * `GET /payment/`
-   * `POST /payment/`
-   * `DELETE /payment/`
- * `/coupon/`
-   * `POST /coupon/`
- * `/pod/`
+ * [`/payment/`](#payments)
+   * [`GET /payment/`](#get-payment-information)
+   * [`POST /payment/`](#add-payment-information)
+   * [`DELETE /payment/`](#remove-payment-information)
+ * [`/coupon/`](#coupons)
+   * [`POST /coupon/`](#add-a-coupon)
+ * [`/pod/`]()
    * `GET /pod/`
    * `/pod/ocr/`
      * `GET /pod/ocr/`
