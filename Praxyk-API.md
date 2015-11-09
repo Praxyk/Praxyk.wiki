@@ -72,7 +72,7 @@ returns
    * [`GET /users/{user_id}`](#get-a-users-info)
    * [`GET /users/`](#get-all-users-info)
    * [`POST /users/`](#add-a-new-user)
-   * [`PUT /users/{user_id}`(#update-an-existing-user)
+   * [`PUT /users/{user_id}`](#update-an-existing-user)
    * [`DELETE /users/{user_id}`](#delete-a-user)
  * [`/tokens/`](#tokens)
    * `GET /tokens/`](#
