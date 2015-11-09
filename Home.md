@@ -14,8 +14,14 @@ This is the official wiki for the Praxyk project. It will contain important info
 
 **Downloading the Project**
 ```sh
-git clone https://github.com/jhallard/Praxyk.git
-cd Praxyk
+git clone https://github.com/Praxyk/Praxyk.git
+```
+
+**Build and Install**
+
+```sh
+cd praxyk
+./build.sh
 ```
 
 **Highest Level Directories**
