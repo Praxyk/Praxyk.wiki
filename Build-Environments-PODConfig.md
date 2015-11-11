@@ -18,3 +18,5 @@ echo 'export PYTHONPATH=/usr/local/lib/python2.7/dist-packages:$PYTHONPATH' >> $
 from distutils import sysconfig
 print(sysconfig.get_python_lib(plat_specific=True, prefix=''))
 ```
+
+Now that Praxyk is installed, go to the [[POD|POD]] page for details on how to use the library.
