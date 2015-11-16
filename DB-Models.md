@@ -19,4 +19,5 @@ file                    |  Model Clas      | Description
 ----------------------- | ---------------- | --------------------------------------
 `result_base.py`        | Results          | An object that mirrors a MySQL Transaction object for use temporarily in the NoSQL code.
 `result_base.py`        | ResultBase       | A base model that defines all meta-data common to results of different types. Is meant to be overridden 
-`pod/pod_ocr_result.py` | POD\_OCR\_result | A child class of ResultBase that is specific to POD-OCR requests.              
+`pod/result_pod_ocr.py` | Result_POD\_OCR | A child class of ResultBase that is specific to POD-OCR requests.              
+`pod/result_pod_face_detect.py` | Result_POD\_Face\_Detect | A child class of ResultBase that is specific to POD-OCR requests.              
