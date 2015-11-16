@@ -99,6 +99,8 @@ returns
  * [`/results/`](#results)
    * [`GET /results/{transaction_id}`](#get-results-for-a-single-transaction) 
 
+There is one more section that is not itself a route, but it describes the specific results returned for the different POD models that are available. This is the [Predictions](#predictions) section at the bottom of this page.
+
 ___
 ___
 
