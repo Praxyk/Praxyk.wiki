@@ -881,18 +881,18 @@ Below is the full json struct returned from a request to the `/results/:trans_id
    "prediction": {
        "faces" : [
          {
-           'canthi_rr': [49, 111],
-           'brow_lr': [71, 107],'brow_rr': [46, 107],
-           'nose_r': [61, 126], 'nose_l': [71, 126],
-           'brow_lc': [79, 105], 'canthi_rl': [59, 113],
-           'mouth_corner_r': [59, 137], 'chin': [67, 147],
-           'head': [37, 89], 'brow_rc': [52, 107],
-           'canthi_ll': [82, 110], 'ear_r': [43, 125],
-           'brow_rl': [58, 107], 'canthi_lr': [73, 111],
-           'nose_root': [65, 111], 'dimensions': [60, 60],
-           'mouth_lower': [67, 140], 'nose_tip': [67, 128],
-           'ear_l': [88, 125], 'mouth_corner_l': [76, 135],
-           'mouth_upper': [67, 135]
+           "canthi_rr": [49, 111],
+           "brow_lr": [71, 107],"brow_rr": [46, 107],
+           "nose_r": [61, 126], "nose_l": [71, 126],
+           "brow_lc": [79, 105], "canthi_rl": [59, 113],
+           "mouth_corner_r": [59, 137], "chin": [67, 147],
+           "head": [37, 89], "brow_rc": [52, 107],
+           "canthi_ll": [82, 110], "ear_r": [43, 125],
+           "brow_rl": [58, 107], "canthi_lr": [73, 111],
+           "nose_root": [65, 111], "dimensions": [60, 60],
+           "mouth_lower": [67, 140], "nose_tip": [67, 128],
+           "ear_l": [88, 125], "mouth_corner_l": [76, 135],
+           "mouth_upper": [67, 135]
          },
          { "..." : "..." },
          { "..." : "..." },
