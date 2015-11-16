@@ -88,6 +88,9 @@ returns
    * [`/pod/ocr/`](#pod-ocr)
      * [`GET /pod/ocr/`](#)
      * [`POST /pod/ocr/`](#make-a-new-pod-ocr-request)
+   * [`/pod/face_detect/`](#pod-face-detect)
+     * [`GET /pod/face_detect/`](#)
+     * [`POST /pod/face_detect/`](#make-a-new-face-detect-request)
    * [`/pod/bayes_spam/`](#)
      * [`GET /pod/bayes_spam/`](#)
      * [`POST /pod/bayes_spam/`](#)
@@ -660,9 +663,10 @@ Optical character recognition (OCR) is one of the first services to be offered t
 
 ___
 
+
 #### Make a New POD-OCR Request
 
-This route is used to instantiate a new request to the POD Ocular Character Recognition service. It takes an authorization token from the user and a list of image-files. The images can be any one of png, tif, tiff, jpg, bmp. You will receive in return a group of meta-data describing the transaction, including a transaction ID that you can use to track the progress of and access the results of your request.
+This route is used to instantiate a new request to the POD Optical Character Recognition service. It takes an authorization token from the user and a list of image-files. The images can be any one of png, tif, tiff, jpg, bmp. You will receive in return a group of meta-data describing the transaction, including a transaction ID that you can use to track the progress of and access the results of your request.
 
 `POST /pod/ocr/`
 
@@ -672,6 +676,55 @@ This route is used to instantiate a new request to the POD Ocular Character Reco
 ----------- | ---------- | --------------------------------------------- | ------------------
    token    | _string_   | User's temporary access token.                 | No
    files    | _list_     | List of valid image file to perform recognition on. | No
+   name     | _string_   | Name to store the Transaction under.   | Yes (defaults to "user_{$user_id}_trans_{$trans_id}")
+ 
+**RESPONSE**
+```json
+{
+  "code" : 200,
+  "transaction" :
+    {
+      "trans_id" : "$trans_id",
+      "name" : "$trans_name",
+      "user_id" : "$user_id",
+      "command_url" : "$command_url",
+      "data_url" : "$data_url",
+      "results_url" : "api.praxyk.com/results/$trans_id",
+      "user_url"  : "api.praxyk.com/users/$user_id",
+      "status"   : "$status",
+      "service"  : "pod",
+      "model" : "ocr",
+      "created_at" : "$created_at",
+      "finished_at" : "$finished_at",
+      "uploads_total" : "$num_files_uploaded",
+      "uploads_success" : "$num_uploads_success",
+      "uploads_failed" : "$num_uploads_failed",
+      "size_total_KB" : "$total_files_size_KB",
+      "uri" : "api.praxyk.com/transactions/$trans_id",
+    }
+}
+ ```
+
+___
+
+### POD-Face-Detect
+This route exposes our pre-trained facial-detection models for your use. These models take in from one to however many images, and for each one will try and find as many faces as possible. This is described in more details below.
+
+
+___
+
+#### Make a New POD-Face-Detect Request
+
+This route is used to instantiate a new request to the POD Facial Detection service. It takes an authorization token from the user and a list of image-files. The images can be any one of png, jpg, bmp. You will receive in return a group of meta-data describing the transaction, including a transaction ID that you can use to track the progress of and access the results of your request.
+
+`POST /pod/face_detect/`
+
+**Parameters**
+
+ Name       | Type       | Description                                   | Optional
+----------- | ---------- | --------------------------------------------- | ------------------
+   token    | _string_   | User's temporary access token.                 | No
+   files    | _list_     | List of valid image files to perform recognition on. | No
    name     | _string_   | Name to store the Transaction under.   | Yes (defaults to "user_{$user_id}_trans_{$trans_id}")
 
 
@@ -690,8 +743,8 @@ This route is used to instantiate a new request to the POD Ocular Character Reco
       "results_url" : "api.praxyk.com/results/$trans_id",
       "user_url"  : "api.praxyk.com/users/$user_id",
       "status"   : "$status",
-      "service"  : "$praxyk_service1",
-      "model" : "$praxyk_model1",
+      "service"  : "pod",
+      "model" : "face_detect",
       "created_at" : "$created_at",
       "finished_at" : "$finished_at",
       "uploads_total" : "$num_files_uploaded",
