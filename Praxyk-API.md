@@ -896,6 +896,7 @@ Below is the full json struct returned from a request to the `/results/:trans_id
          },
          { "..." : "..." },
          { "..." : "..." },
+      ]
    },
    "size_KB": "$result_size", 
    "status": "$result_status", 
