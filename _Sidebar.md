@@ -27,7 +27,7 @@ ___
 
 ___
 
-[DB Models](https://github.com/jhallard/Praxyk/wiki/DB_Models)
+[DB Models](https://github.com/Praxyk/Praxyk/wiki/DB-Models)
 
 ___
 
