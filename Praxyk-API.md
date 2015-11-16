@@ -835,6 +835,7 @@ ___
 ### Predictions
 When you query for your results, you get returned a bunch of dictionaries filled with meta-data and a single sub-dictionary called `prediction` (see what's returned from `/results/XX` route above for more info). What that prediction dictionary contains depends on what service and model that result corresponds to. If you don't know what services and models are in terms of the Praxyk API, see the top of this spec.
 
+___
 
 #### Predictions for POD-OCR
 Each request to the Optical Character Recognition model of the POD service entails providing the API with a series of images, and you expect a string of characters comprising the OCR-models prediction to be returned for each image submitted. This is exactly what the prediction dictionary for the POD-OCR service returns.
@@ -849,6 +850,52 @@ Below is a single request dictionary that corresponds to a POD-OCR transaction, 
    "item_number": "$item_number", 
    "prediction": {
        "result_string" : "$ocr_prediction_string"
+   },
+   "size_KB": "$result_size", 
+   "status": "$result_status", 
+   "uri": "http://api.praxyk.com/v1/results/{transaction_id}?page_size=1&page={$item_number}"
+}
+```
+
+___
+
+#### Predictions for POD-Face-Detect
+The predictions returned for this service are a bit more complicated than for the OCR service. For each image, you are returned a list of dictionaries, where each dictionary describes a single face found in the image. Each face is described by many different features, like the tip of the nose, the corners of the mouth, the ears, etc. We also return a bounding box, which specified the upper-left corner of the head and the dimensions of the box.
+
+All of the points returned are in integer pairs of pixel values. For example
+
+```json
+{"nose_root" : [254, 312]}
+```
+
+means that the root of the nose is located at the intersection of the 254th pixel going right in the x-direction, and the 312th pixel going down in the y-direction.
+
+Below is the full json struct returned from a request to the `/results/:trans_id` route for a transaction that makes a facial-recognition request. Note that the list of faces found in a single image is not paginated, if we find a thousand faces in a single image we will return a json string describing those thousand faces. 
+
+```json
+{
+   "created_at": "2015-10-22 19:53:08", 
+   "finished_at": "2015-10-22 19:53:14", 
+   "item_name": "$image_name", 
+   "item_number": "$item_number", 
+   "prediction": {
+       "faces" : [
+         {
+           'canthi_rr': [49, 111],
+           'brow_lr': [71, 107],'brow_rr': [46, 107],
+           'nose_r': [61, 126], 'nose_l': [71, 126],
+           'brow_lc': [79, 105], 'canthi_rl': [59, 113],
+           'mouth_corner_r': [59, 137], 'chin': [67, 147],
+           'head': [37, 89], 'brow_rc': [52, 107],
+           'canthi_ll': [82, 110], 'ear_r': [43, 125],
+           'brow_rl': [58, 107], 'canthi_lr': [73, 111],
+           'nose_root': [65, 111], 'dimensions': [60, 60],
+           'mouth_lower': [67, 140], 'nose_tip': [67, 128],
+           'ear_l': [88, 125], 'mouth_corner_l': [76, 135],
+           'mouth_upper': [67, 135]
+         },
+         { "..." : "..." },
+         { "..." : "..." },
    },
    "size_KB": "$result_size", 
    "status": "$result_status", 
